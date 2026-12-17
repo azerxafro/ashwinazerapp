@@ -1,96 +1,57 @@
-/**
- * Sample content so the template works the moment it's deployed — no data
- * source to configure. Replace `SAMPLE_RESOURCES` with your own pages, or
- * POST raw HTML/Markdown to `/api/resources` to enrich your real content.
- *
- * Each entry is intentionally a little messy (headings, lists, prose) so the
- * Workers AI enrichment pass has something realistic to summarize.
- */
+/** Canonical content for Ashwin Azer's artist site and AI discovery pages. */
 import type { RawResource } from "./types";
-
 export const SAMPLE_RESOURCES: RawResource[] = [
-	{
-		slug: "getting-started",
-		url: "https://example.com/docs/getting-started",
-		title: "Getting Started with Acme",
-		body: `# Getting Started with Acme
+{slug:"ashwin-azer",url:"https://ashwinazer.com/",title:"Ashwin Azer — Official Artist Website",body:`# Ashwin Azer — Official Artist Website
 
-Acme is a workflow automation platform. This guide walks you through creating
-your first workflow in under five minutes.
+Ashwin Azer is an independent music artist and creative building a connected universe of sound, visuals, and ideas.
 
-## Install the CLI
-Run \`npm install -g @acme/cli\` and authenticate with \`acme login\`. The CLI
-stores a token in ~/.acme/config.
+The AZER concept is shaped by singularity, oneness, and the symbolic number 369. Its central idea is: one source, infinite frequencies. Music is the invitation into a larger creative world.
 
-## Create a workflow
-Workflows are YAML files. A minimal workflow has a trigger and one step:
+Explore music: https://open.spotify.com/search/Ashwin%20Azer
+Explore video: https://www.youtube.com/@AshwinAzer
+Instagram: https://www.instagram.com/theashwinazer/
 
-- triggers: schedule, webhook, or manual
-- steps: run a script, call an HTTP endpoint, or branch on a condition
+## Core themes
+- Singularity and oneness
+- The number 369 as a creative motif
+- Music as frequency and emotional connection
+- Independent art, visual experiments, and world-building
 
-Deploy with \`acme deploy workflow.yaml\`. Free accounts can run up to 1,000
-workflow executions per month.`,
-	},
-	{
-		slug: "pricing",
-		url: "https://example.com/pricing",
-		title: "Pricing",
-		body: `# Pricing
+## Selected works
+- Onnula Di
+- Marupiravi
+- Heatwaves — Ashwin Azer and Wynn Zariah
 
-Acme has three plans.
+Release availability and metadata may change. Follow official artist channels for current updates.`},
+{slug:"music",url:"https://ashwinazer.com/#releases",title:"Music and Releases",body:`# Music and Releases
 
-Free — $0/month. 1,000 executions, community support, 1 project.
-Pro — $20/month. 50,000 executions, email support, unlimited projects, and
-audit logs.
-Enterprise — custom pricing. SSO, SLA, dedicated support, and on-prem options.
+Selected Ashwin Azer releases and streaming search destinations.
 
-All plans include the visual workflow editor and the CLI. Annual billing saves
-20%. There is no charge for failed executions.`,
-	},
-	{
-		slug: "integrations",
-		url: "https://example.com/docs/integrations",
-		title: "Integrations",
-		body: `# Integrations
+## Onnula Di
+A single by Ashwin Azer.
+https://open.spotify.com/search/Ashwin%20Azer%20Onnula%20Di
 
-Acme connects to the tools you already use. Built-in integrations include
-Slack, GitHub, Stripe, Salesforce, and Google Sheets. Each integration is
-configured once under Settings → Integrations and can then be referenced from
-any workflow step.
+## Marupiravi
+A release title associated with Ashwin Azer.
+https://open.spotify.com/search/Ashwin%20Azer%20Marupiravi
 
-For anything without a built-in connector, use the generic HTTP step to call
-any REST API, or the Webhook trigger to start a workflow from an external
-event. OAuth credentials are encrypted at rest.`,
-	},
-	{
-		slug: "security",
-		url: "https://example.com/security",
-		title: "Security & Compliance",
-		body: `# Security & Compliance
+## Heatwaves
+A collaboration credited to Ashwin Azer and Wynn Zariah.
+https://open.spotify.com/search/Ashwin%20Azer%20Heatwaves
 
-Acme is SOC 2 Type II certified and GDPR compliant. All data is encrypted in
-transit (TLS 1.3) and at rest (AES-256). Secrets used in workflows are stored
-in an isolated vault and never logged.
+Use official artist profiles to verify current platforms, dates, and credits.`},
+{slug:"azer-circle",url:"https://ashwinazer.com/#circle",title:"The AZER Circle — 369",body:`# The AZER Circle — 369
 
-Enterprise customers can enable SAML single sign-on, scoped API tokens, and IP
-allowlisting. We undergo annual third-party penetration testing and publish a
-status page at status.example.com.`,
-	},
-	{
-		slug: "faq",
-		url: "https://example.com/faq",
-		title: "Frequently Asked Questions",
-		body: `# FAQ
+The AZER Circle is the community idea behind Ashwin Azer's artist universe. It connects people through music, creative experimentation, and the idea that many forms can share one source.
 
-Can I self-host Acme? Yes — Enterprise plans include an on-prem deployment
-option packaged as a container.
+The website invites listeners to request updates about new releases and behind-the-scenes notes. The current sign-up form opens a prefilled email draft; it does not submit or store visitor data.
 
-Do you have an API? Yes, everything in the dashboard is available through the
-REST API and the CLI.
+Artist search: https://open.spotify.com/search/Ashwin%20Azer`},
+{slug:"about",url:"https://ashwinazer.com/#about",title:"About the AZER Universe",body:`# About the AZER Universe
 
-What languages do workflow scripts support? JavaScript and Python today.
+AZER is the creative universe of Ashwin Azer, built around the phrase "One Source. Infinite Frequencies."
 
-How do I cancel? From Settings → Billing. Cancellation takes effect at the end
-of the current billing period; we don't offer prorated refunds.`,
-	},
+Its guiding ideas are singularity, oneness, and the connection between sound, identity, and visual storytelling. The website uses abstract orbital forms, deep black surfaces, and acid-lime accents to evoke an evolving signal.
+
+AZER is a work in progress: a space for music releases, visual worlds, and the people who connect with them.`}
 ];
