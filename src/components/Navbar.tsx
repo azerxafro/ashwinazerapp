@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ARTIST_INFO } from '../data/artistData';
 import { Menu, X, Disc3, Headphones, ExternalLink } from 'lucide-react';
 
 interface NavbarProps {
@@ -99,7 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSectionClick, onFlash }) => {
         <div className="flex items-center space-x-3">
           {/* Stark Brutalist Spotify Button */}
           <a
-            href="https://open.spotify.com/track/4hGOmD42QWQN7xrWaCV52e"
+            href={ARTIST_INFO.links.spotify}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onFlash}
@@ -140,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSectionClick, onFlash }) => {
             </button>
           ))}
           <a
-            href="https://open.spotify.com/track/4hGOmD42QWQN7xrWaCV52e"
+            href={ARTIST_INFO.links.spotify}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onFlash}

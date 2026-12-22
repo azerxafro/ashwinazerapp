@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
-import { TRACKS } from '../data/artistData';
-import { Track } from '../types';
+import { ARTIST_INFO, TRACKS } from '../data/artistData';
+import type { Track } from '../types';
+import { formatDuration, playableSpotifyUri, releaseDateLabel, releasePath, releaseStatus, statusLabel } from '../data/releaseUtils';
 import { SpotifyEmbed } from './SpotifyEmbed';
 import {
   ExternalLink,
-  Disc,
   Headphones,
-  Music2,
-  FileText
+  Music2
 } from 'lucide-react';
 
 interface VaultProps {
@@ -16,6 +15,9 @@ interface VaultProps {
 
 export const Vault: React.FC<VaultProps> = ({ onFlash }) => {
   const [selectedTrack, setSelectedTrack] = useState<Track>(TRACKS[0]);
+
+  const selectedDuration = formatDuration(selectedTrack.durationMs);
+  const selectedDate = releaseDateLabel(selectedTrack);
 
   const handleSelectTrack = (track: Track) => {
     onFlash();
@@ -41,13 +43,13 @@ export const Vault: React.FC<VaultProps> = ({ onFlash }) => {
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b-4 border-[#EEFF00] pb-6 gap-6">
           <div>
             <div className="inline-block px-3 py-1 bg-[#EEFF00] text-[#090909] font-mono text-xs font-black uppercase tracking-widest -rotate-1 mb-3">
-              [CATALOGUE // 2022 - 2026]
+              [CATALOGUE // DISCOGRAPHY]
             </div>
             <h2 className="font-['Syne',sans-serif] font-black text-5xl sm:text-7xl tracking-tighter uppercase text-[#EEFF00]">
               02 // THE VAULT
             </h2>
             <p className="font-mono text-xs sm:text-sm text-[#F7F7F2]/80 mt-2 uppercase tracking-wider">
-              DISCOGRAPHY // CASSETTE ARCHIVE // UPCOMING 2026 DROPS // STREAMING ON SPOTIFY
+              DISCOGRAPHY // CASSETTE ARCHIVE // RELEASE DETAILS
             </p>
           </div>
 
@@ -60,23 +62,25 @@ export const Vault: React.FC<VaultProps> = ({ onFlash }) => {
         {/* Two-Column Layout: Left = Official Spotify Embed Player; Right = Tilted Cassette Sleeves */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Official Spotify Embed Player */}
-          <div className="lg:col-span-5 bg-[#EEFF00] text-[#090909] p-6 border-4 border-[#090909] shadow-[10px_10px_0px_#7B2CBF] space-y-6 sticky top-24">
+          <div className="lg:col-span-5 bg-[#EEFF00] text-[#090909] p-6 border-4 border-[#090909] shadow-[10px_10px_0px_#7B2CBF] space-y-6 lg:sticky lg:top-24">
             {/* Player Header */}
             <div className="flex items-center justify-between border-b-2 border-[#090909] pb-3">
               <span className="font-mono text-xs font-black uppercase tracking-widest flex items-center gap-2">
                 <Music2 className="w-4 h-4 text-[#7B2CBF]" />
-                SPOTIFY EMBED CONTROLLER
+                SPOTIFY PLAYER
               </span>
               <span className="font-mono text-[11px] font-bold px-2 py-0.5 bg-[#090909] text-[#EEFF00]">
-                {selectedTrack.type} // {selectedTrack.releaseYear}
+                {selectedTrack.type} // {statusLabel(selectedTrack)}
               </span>
             </div>
 
             {/* Official Spotify Embed Player via IFrame API */}
             <div className="relative w-full border-3 border-[#090909] bg-[#090909] shadow-[4px_4px_0px_#090909] overflow-hidden">
               <SpotifyEmbed
-                uri={selectedTrack.spotifyUri}
-                height={152}
+                uri={playableSpotifyUri(selectedTrack)}
+                listings={selectedTrack.status === 'released' ? selectedTrack.spotifyListings : undefined}
+                title={selectedTrack.title}
+                unavailableMessage={statusLabel(selectedTrack)}
               />
             </div>
 
@@ -84,21 +88,17 @@ export const Vault: React.FC<VaultProps> = ({ onFlash }) => {
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <div className="w-16 h-16 bg-[#090909] border-2 border-[#090909] shadow-[3px_3px_0px_#7B2CBF] overflow-hidden shrink-0">
-                  <img
-                    src={selectedTrack.coverImage}
-                    alt={selectedTrack.title}
-                    className="w-full h-full object-cover"
-                  />
+                  {selectedTrack.coverImage ? <img src={selectedTrack.coverImage} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-[#EEFF00] font-black">AZER</div>}
                 </div>
                 <div>
                   <span className="font-mono text-[11px] font-bold text-[#7B2CBF] uppercase tracking-wider block">
-                    {selectedTrack.catalogNumber} • {selectedTrack.type}
+                    {selectedTrack.artists.join(" × ")}
                   </span>
                   <h3 className="font-['Syne',sans-serif] font-black text-2xl sm:text-3xl tracking-tight uppercase mt-0.5">
                     {selectedTrack.title}
                   </h3>
                   <span className="font-mono text-xs text-zinc-800">
-                    DURATION: {selectedTrack.duration} // {selectedTrack.releaseYear}
+                    {[selectedDuration, selectedDate].filter(Boolean).join(" // ") || statusLabel(selectedTrack)}
                   </span>
                 </div>
               </div>
@@ -107,37 +107,16 @@ export const Vault: React.FC<VaultProps> = ({ onFlash }) => {
                 {selectedTrack.description}
               </p>
 
-              {/* Lyrics Snippet / Cassette Liner Note */}
-              {selectedTrack.lyricsSnippet && (
-                <div className="bg-[#F7F7F2] p-3 border-2 border-[#090909] font-mono text-xs italic text-[#090909] flex items-start gap-2 shadow-[2px_2px_0px_#090909]">
-                  <FileText className="w-4 h-4 shrink-0 text-[#7B2CBF]" />
-                  <span>"{selectedTrack.lyricsSnippet}"</span>
-                </div>
-              )}
-
-              {/* Streaming Links Direct */}
+              {/* Only confirmed release-specific links are labelled as such. */}
               <div className="flex flex-wrap gap-2 pt-2">
-                <a
-                  href={selectedTrack.spotifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-1.5 bg-[#090909] text-[#EEFF00] font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:bg-[#7B2CBF] transition-colors border border-[#090909]"
-                >
-                  <Headphones className="w-3.5 h-3.5" />
-                  OPEN ON SPOTIFY
-                  <ExternalLink className="w-3 h-3" />
+                <a href={releasePath(selectedTrack)} className="px-3 py-1.5 bg-[#090909] text-[#EEFF00] font-mono text-xs font-bold uppercase flex items-center gap-1.5">
+                  RELEASE DETAILS <ExternalLink className="w-3 h-3" />
                 </a>
-
-                <a
-                  href={selectedTrack.appleMusicUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-1.5 bg-[#090909] text-[#EEFF00] font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:bg-[#7B2CBF] transition-colors border border-[#090909]"
-                >
-                  <Disc className="w-3.5 h-3.5" />
-                  APPLE MUSIC
-                  <ExternalLink className="w-3 h-3" />
-                </a>
+                {selectedTrack.appleMusicUrl && <a href={selectedTrack.appleMusicUrl} target="_blank" rel="noopener noreferrer" className="font-mono text-xs underline">APPLE MUSIC RELEASE</a>}
+                {selectedTrack.musicVideoUrl && <a href={selectedTrack.musicVideoUrl} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 bg-[#7B2CBF] text-white font-mono text-xs font-bold uppercase">WATCH MUSIC VIDEO ON SPOTIFY</a>}
+                {selectedTrack.youtubeUrl && <a href={selectedTrack.youtubeUrl} target="_blank" rel="noopener noreferrer" className="font-mono text-xs underline">YOUTUBE RELEASE</a>}
+                {selectedTrack.preSaveUrl && releaseStatus(selectedTrack) === 'pre-save' && <a href={selectedTrack.preSaveUrl} target="_blank" rel="noopener noreferrer" className="font-mono text-xs underline">PRE-SAVE</a>}
+                <a href={ARTIST_INFO.links.appleMusic} target="_blank" rel="noopener noreferrer" className="font-mono text-xs underline">ARTIST ON APPLE MUSIC</a>
               </div>
             </div>
           </div>
@@ -151,7 +130,6 @@ export const Vault: React.FC<VaultProps> = ({ onFlash }) => {
               return (
                 <div
                   key={track.id}
-                  onClick={() => handleSelectTrack(track)}
                   className={`group relative p-6 border-4 cursor-pointer transition-all duration-300 ${rotationDegree} hover:rotate-0 hover:-translate-y-1 ${
                     isSelected
                       ? 'bg-[#F7F7F2] text-[#090909] border-[#EEFF00] shadow-[8px_8px_0px_#EEFF00]'
@@ -162,15 +140,15 @@ export const Vault: React.FC<VaultProps> = ({ onFlash }) => {
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-current pb-3 font-mono text-xs font-bold">
                     <span
                       className={`px-2 py-0.5 uppercase tracking-wider shadow-[2px_2px_0px_#090909] font-black ${
-                        track.type === 'UPCOMING'
+                        releaseStatus(track) !== 'released'
                           ? 'bg-[#EEFF00] text-[#090909] border border-[#090909] animate-pulse'
                           : 'bg-[#7B2CBF] text-[#EEFF00]'
                       }`}
                     >
-                      {track.type === 'UPCOMING' ? '★ UPCOMING DROP' : track.type}
+                      {statusLabel(track)} // {track.type}
                     </span>
-                    <span className="tracking-widest">{track.catalogNumber}</span>
-                    <span className="opacity-80">REL. {track.releaseYear}</span>
+                    <span className="tracking-widest">{track.artists.join(" × ")}</span>
+                    {releaseDateLabel(track) && <span className="opacity-80">{releaseDateLabel(track)}</span>}
                   </div>
 
                   {/* Body Content */}
@@ -178,11 +156,7 @@ export const Vault: React.FC<VaultProps> = ({ onFlash }) => {
                     {/* Cover Art Cutout Thumbnail */}
                     <div className="sm:col-span-4 relative">
                       <div className="aspect-square w-full bg-[#090909] border-2 border-current overflow-hidden relative shadow-[4px_4px_0px_#090909]">
-                        <img
-                          src={track.coverImage}
-                          alt={track.title}
-                          className="w-full h-full object-cover filter contrast-125 group-hover:scale-105 transition-transform duration-300"
-                        />
+                        {track.coverImage ? <img src={track.coverImage} alt={`${track.title} artwork`} loading="lazy" className="w-full h-full object-cover filter contrast-125 group-hover:scale-105 transition-transform duration-300" /> : <div className="w-full h-full flex items-center justify-center p-3 text-center font-black text-[#EEFF00]">{track.title}</div>}
                         <div className="absolute inset-0 bg-[#EEFF00]/10 mix-blend-color" />
                       </div>
                     </div>
@@ -197,20 +171,14 @@ export const Vault: React.FC<VaultProps> = ({ onFlash }) => {
                       </p>
 
                       <div className="flex flex-wrap items-center gap-2 pt-2 font-mono text-[11px] font-bold">
-                        <span className="px-2 py-0.5 border border-current bg-transparent">
-                          VIBE: {track.vibe}
-                        </span>
-                        <span className="px-2 py-0.5 border border-current bg-transparent">
-                          {track.duration}
-                        </span>
+                        {track.collection && <span className="px-2 py-0.5 border border-current">{track.collection}</span>}
+                        {formatDuration(track.durationMs) && <span className="px-2 py-0.5 border border-current">{formatDuration(track.durationMs)}</span>}
                       </div>
 
                       <div className="pt-3 flex items-center justify-between">
                         <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleSelectTrack(track);
-                          }}
+                          onClick={() => handleSelectTrack(track)}
+                          aria-pressed={isSelected}
                           className={`px-4 py-2 border-2 border-current font-mono text-xs font-black uppercase flex items-center gap-2 shadow-[2px_2px_0px_current] active:translate-x-0.5 active:translate-y-0.5 ${
                             isSelected
                               ? 'bg-[#EEFF00] text-[#090909]'
@@ -218,11 +186,11 @@ export const Vault: React.FC<VaultProps> = ({ onFlash }) => {
                           }`}
                         >
                           <Headphones className="w-3.5 h-3.5" />
-                          {isSelected ? 'LOADED IN SPOTIFY PLAYER' : 'LOAD IN SPOTIFY'}
+                          {isSelected ? 'SELECTED' : 'VIEW RELEASE'}
                         </button>
 
                         <span className="font-mono text-xs opacity-60">
-                          {isSelected ? '[NOW PLAYING]' : 'CLICK TO LOAD'}
+                          <a href={releasePath(track)} onClick={event => event.stopPropagation()} className="font-mono underline">DETAILS</a>
                         </span>
                       </div>
                     </div>

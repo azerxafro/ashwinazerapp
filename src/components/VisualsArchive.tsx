@@ -172,6 +172,7 @@ export const VisualsArchive: React.FC<VisualsArchiveProps> = ({ onFlash }) => {
               <p className="font-mono text-sm leading-relaxed text-zinc-900">
                 {selectedItem.caption}
               </p>
+              {selectedItem.videoUrl && <a href={selectedItem.videoUrl} target="_blank" rel="noopener noreferrer" className="block px-3 py-2 bg-[#090909] text-[#EEFF00] font-mono text-xs font-black underline">WATCH MUSIC VIDEO ON SPOTIFY</a>}
               <div className="font-mono text-xs text-zinc-600 pt-2 border-t border-zinc-300 flex justify-between">
                 <span>YEAR: {selectedItem.year}</span>
                 <span>AUTHENTICATED BY MONADELTA ARCHIVES</span>
