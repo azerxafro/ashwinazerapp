@@ -1,6 +1,7 @@
 import React from 'react';
 import { Hero3DCanvas } from './Hero3DCanvas';
-import { ARTIST_INFO } from '../data/artistData';
+import { ARTIST_INFO, FEATURED_RELEASE, TRACKS } from '../data/artistData';
+import { playableSpotifyUri, releasePath, releaseStatus, statusLabel } from '../data/releaseUtils';
 import { SpotifyEmbed } from './SpotifyEmbed';
 import { Disc, ArrowDownRight, Radio, Sparkles, Headphones, ExternalLink } from 'lucide-react';
 
@@ -10,6 +11,9 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
+  const featured = FEATURED_RELEASE;
+  const announcements = TRACKS.filter(track => ['neram', 'promise', 'iravin-nizhal'].includes(track.id) || ['announced', 'pre-save', 'awaiting-confirmation'].includes(releaseStatus(track)));
+  const headline = announcements.map(track => `${track.title}: ${statusLabel(track)}`).join(' • ');
   return (
     <section
       id="01-hero"
@@ -18,7 +22,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
       {/* Background Ticker Tape (Top) */}
       <div className="w-full bg-[#090909] text-[#EEFF00] py-2 border-y-2 border-[#090909] overflow-hidden whitespace-nowrap font-mono text-xs sm:text-sm font-black tracking-widest flex items-center shadow-[0_4px_0_#7B2CBF]">
         <div className="animate-[marquee_24s_linear_infinite] flex items-center space-x-8 shrink-0">
-          <span className="text-[#EEFF00] bg-[#7B2CBF] px-2 py-0.5">[UPCOMING RELEASES: "NERAM" (NOV 24) • "PROMISE" (2026) • "IRAVIN NIZHAL" (2026)]</span>
+          <span className="text-[#EEFF00] bg-[#7B2CBF] px-2 py-0.5">{headline}</span>
           <span className="text-[#7B2CBF]">///</span>
           <span>ASHWIN AZER (COIMBATORE, INDIA)</span>
           <span className="text-[#7B2CBF]">///</span>
@@ -34,7 +38,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
           <span className="text-[#7B2CBF]">///</span>
         </div>
         <div className="animate-[marquee_24s_linear_infinite] flex items-center space-x-8 shrink-0" aria-hidden="true">
-          <span className="text-[#EEFF00] bg-[#7B2CBF] px-2 py-0.5">[UPCOMING RELEASES: "NERAM" (NOV 24) • "PROMISE" (2026) • "IRAVIN NIZHAL" (2026)]</span>
+          <span className="text-[#EEFF00] bg-[#7B2CBF] px-2 py-0.5">{headline}</span>
           <span className="text-[#7B2CBF]">///</span>
           <span>ASHWIN AZER (COIMBATORE, INDIA)</span>
           <span className="text-[#7B2CBF]">///</span>
@@ -54,10 +58,10 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
           {/* Release Countdown / Alert Badge */}
           <div className="inline-flex flex-wrap items-center gap-2">
             <span className="bg-[#7B2CBF] text-[#EEFF00] font-mono text-xs font-black px-3 py-1 uppercase shadow-[3px_3px_0px_#090909] -rotate-1 border border-[#090909] animate-pulse">
-              NEW RELEASE // “NERAM” — NOV 24, 2026
+              {featured.title} // {statusLabel(featured)}
             </span>
             <span className="bg-[#090909] text-[#EEFF00] font-mono text-xs font-black px-3 py-1 uppercase border-2 border-[#090909] shadow-[3px_3px_0px_#7B2CBF] rotate-1">
-              UPCOMING // “PROMISE” • “IRAVIN NIZHAL” (2026)
+              {announcements.filter(track => track.id !== featured.id).map(track => `${track.title} // ${statusLabel(track)}`).join(" • ")}
             </span>
             <span className="bg-[#F7F7F2] text-[#090909] font-mono text-xs font-black px-2 py-1 uppercase shadow-[2px_2px_0px_#090909] border border-[#090909]">
               GENESIS COMPOSITION // 10TH GRADE
@@ -67,14 +71,15 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
           {/* Monumental Wordmark with Risograph Purple Misregistration Shadow */}
           <div className="relative select-none">
             {/* Risograph Purple Misregistration Layer */}
-            <h1
+            <span
+              aria-hidden="true"
               className="font-['Syne',sans-serif] font-black text-6xl sm:text-8xl md:text-9xl tracking-tighter uppercase leading-[0.85] text-[#7B2CBF] absolute -top-1 -left-1 opacity-70 blur-[0.5px] pointer-events-none"
               style={{
                 transform: 'translate(4px, -3px) rotate(-0.5deg)'
               }}
             >
               ASHWIN<br />AZER
-            </h1>
+            </span>
 
             {/* Ink Black Foreground Layer */}
             <h1 className="font-['Syne',sans-serif] font-black text-6xl sm:text-8xl md:text-9xl tracking-tighter uppercase leading-[0.85] text-[#090909] relative -rotate-0.5">
@@ -99,27 +104,24 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
                 <Radio className="w-3.5 h-3.5 animate-pulse text-[#7B2CBF]" />
                 FEATURED RELEASE // SPOTIFY PLAYER
               </span>
-              <span className="text-zinc-400 font-bold">LUCID ASH × ASHWIN AZER</span>
+              <span className="text-zinc-400 font-bold">{featured.artists.join(" × ")}</span>
             </div>
 
             <div className="w-full border-2 border-zinc-700 bg-black overflow-hidden">
               <SpotifyEmbed
-                uri="spotify:track:4hGOmD42QWQN7xrWaCV52e"
-                url="https://open.spotify.com/track/4hGOmD42QWQN7xrWaCV52e"
-                height={152}
-                title="Ashwin Azer - One Side Nee One Side Naan"
+                uri={playableSpotifyUri(featured)}
+                listings={featured.status === 'released' ? featured.spotifyListings : undefined}
+                title={featured.title}
               />
             </div>
 
             <div className="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
-              <span>ONE SIDE NEE ONE SIDE NAAN</span>
+              <span>{featured.title}</span>
               <a
-                href="https://open.spotify.com/track/4hGOmD42QWQN7xrWaCV52e"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={releasePath(featured)}
                 className="text-[#EEFF00] hover:underline flex items-center gap-1 font-bold"
               >
-                OPEN ON SPOTIFY <ExternalLink className="w-3 h-3" />
+                RELEASE DETAILS <ExternalLink className="w-3 h-3" />
               </a>
             </div>
           </div>
@@ -127,7 +129,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
           {/* Primary Action Buttons */}
           <div className="flex flex-wrap gap-4 pt-2">
             <a
-              href="https://open.spotify.com/track/4hGOmD42QWQN7xrWaCV52e"
+              href={ARTIST_INFO.links.spotify}
               target="_blank"
               rel="noopener noreferrer"
               onClick={onFlash}

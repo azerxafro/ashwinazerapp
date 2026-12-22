@@ -1,9 +1,10 @@
 import React from 'react';
-import { ARTIST_INFO } from '../data/artistData';
-import { Award, CheckCircle2, ShieldCheck, Zap, Mail, Quote } from 'lucide-react';
+import { ARTIST_INFO, FEATURED_RELEASE } from '../data/artistData';
+import { releaseDateLabel, releasePath, statusLabel } from '../data/releaseUtils';
+import { Award, CheckCircle2, ShieldCheck, Zap, Mail } from 'lucide-react';
 
 export const Dossier: React.FC = () => {
-  const { neramAnnouncement } = ARTIST_INFO;
+  const release = FEATURED_RELEASE;
 
   return (
     <section
@@ -49,16 +50,16 @@ export const Dossier: React.FC = () => {
             <div className="lg:col-span-5 relative">
               <div className="aspect-square w-full bg-[#090909] border-4 border-[#090909] shadow-[6px_6px_0px_#090909] overflow-hidden relative group">
                 <img
-                  src={neramAnnouncement.coverImage}
-                  alt="Neram Single Artwork"
+                  src={release.coverImage}
+                  alt={`${release.title} artwork`}
                   className="w-full h-full object-cover filter contrast-110 group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute top-2 left-2 bg-[#090909] text-[#EEFF00] font-mono text-[10px] font-black px-2 py-0.5 border border-[#EEFF00]/40">
-                  RELEASE: NOV 24, 2026
+                  {statusLabel(release)}
                 </div>
               </div>
               <div className="font-mono text-[11px] font-bold text-center mt-2 text-[#090909]">
-                {neramAnnouncement.collaborators}
+                {release.artists.join(" × ")}
               </div>
             </div>
 
@@ -69,17 +70,17 @@ export const Dossier: React.FC = () => {
                   [ANNOUNCEMENT // COIMBATORE, INDIA]
                 </span>
                 <h3 className="font-['Syne',sans-serif] font-black text-3xl sm:text-4xl uppercase tracking-tight leading-none mt-1">
-                  {neramAnnouncement.title}
+                  {release.title} // {statusLabel(release)}
                 </h3>
                 <span className="font-mono text-xs font-bold text-zinc-800 block mt-1">
-                  RELEASING NOVEMBER 24, 2026 • COMPOSED IN 10TH GRADE
+                  {releaseDateLabel(release) ?? "COMPOSED IN 10TH GRADE"}
                 </span>
               </div>
 
               {/* Story Body */}
               <div className="font-sans text-sm sm:text-base leading-relaxed text-[#090909] space-y-3 font-medium">
                 <p>
-                  Ashwin Azer will release <strong>“Neram”</strong> on <strong>November 24, 2026</strong>. Hailing from <strong>Coimbatore, India</strong>, the new track marks a meaningful moment for the artist: it was the first song he ever composed, written while he was in 10th grade.
+                  {release.description}
                 </p>
                 <p>
                   “Neram” carries the foundation of Ashwin Azer’s creative journey, revisiting an early composition that reflects the beginnings of his evolving sound. The release arrives as a personal milestone, connecting the artist’s earliest songwriting experience with his present-day musical identity.
@@ -89,18 +90,9 @@ export const Dossier: React.FC = () => {
                 </p>
               </div>
 
-              {/* Juice WRLD Quote Banner */}
-              <div className="bg-[#090909] text-[#EEFF00] p-4 border-2 border-[#090909] shadow-[4px_4px_0px_#7B2CBF] flex items-start gap-3">
-                <Quote className="w-6 h-6 shrink-0 text-[#7B2CBF]" />
-                <div className="font-mono text-xs sm:text-sm">
-                  <span className="font-black italic block">
-                    {neramAnnouncement.quote}
-                  </span>
-                  <span className="text-zinc-400 text-[11px] block mt-1">
-                    [CURATED ARTIST INSPIRATION]
-                  </span>
-                </div>
-              </div>
+              <a href={releasePath(release)} className="block bg-[#090909] text-[#EEFF00] p-4 font-mono text-xs font-black underline">
+                VIEW RELEASE DETAILS
+              </a>
 
               {/* Press Contact Line */}
               <div className="flex flex-wrap items-center justify-between font-mono text-xs pt-2 border-t border-[#090909]/40 gap-2">
@@ -115,7 +107,7 @@ export const Dossier: React.FC = () => {
                   </a>
                 </div>
                 <span className="bg-[#F7F7F2] px-2 py-0.5 border border-[#090909] text-[10px] font-bold">
-                  CAT# AZR-003-NRM
+                  {release.type}
                 </span>
               </div>
             </div>
@@ -164,8 +156,8 @@ export const Dossier: React.FC = () => {
                   <span className="bg-[#090909] text-[#EEFF00] px-2 py-0.5 font-bold">ACTIVE BROADCAST</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold">IMMINENT RELEASE:</span>
-                  <span>“NERAM” (FEAT. REYMEN RODERICKS & HAVOC SURYA) // NOV 24</span>
+                  <span className="font-bold">FEATURED RELEASE:</span>
+                  <span>{release.title} // {statusLabel(release)}</span>
                 </div>
               </div>
             </div>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ARTIST_INFO } from '../data/artistData';
+import { buildEpk } from '../data/epk.ts';
 import {
   ExternalLink,
   Download,
@@ -44,57 +45,16 @@ export const Transmissions: React.FC<TransmissionsProps> = ({ onFlash }) => {
 
   const handleDownloadEPK = () => {
     onFlash();
-    // Generate and download authentic EPK markdown summary
-    const epkContent = `# ASHWIN AZER // OFFICIAL ELECTRONIC PRESS KIT (EPK)
-==================================================
-Artist: Ashwin Azer (Ashwin Ramesh)
-Alias: Lucid ASH
-Genre: Contemporary R&B // Melodic Hip-Hop
-Imprint: Monadelta Productions
-Location: Coimbatore, India / Global
-Press Contact: ashwinazer@gmail.com
-Current Era: 2026 // "NERAM" ERA
-
-FEATURED ANNOUNCEMENT:
-Ashwin Azer will release “Neram” on November 24, 2026. Hailing from Coimbatore, India, the new track marks a meaningful moment for the artist: it was the first song he ever composed, written while he was in 10th grade.
-Collaborators: Reymen Rodericks × Ashwin Azer × Havoc Surya
-Featured Quote: “Want to get overly famous and fake my death” — Juice WRLD
-
-OFFICIAL BIO & MANIFESTO:
-${ARTIST_INFO.manifesto}
-
-ACCOLADES & MILESTONES:
-${ARTIST_INFO.accolades.map((a) => `- ${a}`).join('\n')}
-
-DISCOGRAPHY:
-- Neram [Single with Reymen Rodericks & Havoc Surya, Drops Nov 24, 2026]
-- THE AZER (Vol. 2) [Upcoming Album, 2026]
-- DESTINY [Studio LP, 2024]
-- Legends & Lovers [Single, 2023]
-- THE AZER (Vol. 1) [Mixtape, 2022]
-
-VERIFIED STREAMING LINKS:
-- Spotify: ${ARTIST_INFO.links.spotify}
-- Apple Music: ${ARTIST_INFO.links.appleMusic}
-- YouTube: ${ARTIST_INFO.links.youtube}
-- Instagram: ${ARTIST_INFO.links.instagram}
-- MusicBrainz: ${ARTIST_INFO.links.musicbrainz}
-
-PRESS & MANAGEMENT:
-Direct Press: ashwinazer@gmail.com
-Management: contact@monadelta.me
-Website: ${ARTIST_INFO.links.website}
-CATALOG STAMP: CAT# AZR-2026-PRESS
-==================================================
-`;
+    const epkContent = buildEpk();
     const blob = new Blob([epkContent], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'ASHWIN-AZER-EPK-2026.md';
+    link.download = 'ASHWIN-AZER-EPK.md';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 0);
   };
 
   const stampLinks = [
@@ -341,7 +301,7 @@ CATALOG STAMP: CAT# AZR-2026-PRESS
 
               <div>
                 <span className="text-zinc-500 uppercase block">CURRENT ERA:</span>
-                <span className="text-[#EEFF00] font-bold">“NERAM” & THE AZER CYCLE</span>
+                <span className="text-[#EEFF00] font-bold">{ARTIST_INFO.era}</span>
               </div>
             </div>
 

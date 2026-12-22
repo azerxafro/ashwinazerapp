@@ -1,20 +1,27 @@
+export type ReleaseStatus = 'announced' | 'pre-save' | 'released' | 'awaiting-confirmation' | 'archived';
+
 export interface Track {
   id: string;
   title: string;
-  releaseYear: string;
-  type: 'ALBUM' | 'EP' | 'SINGLE' | 'UPCOMING';
-  catalogNumber: string;
-  coverImage: string;
+  type: 'ALBUM' | 'EP' | 'SINGLE' | 'TRACK';
+  status: ReleaseStatus;
+  artists: string[];
   description: string;
-  spotifyUri: string;
-  spotifyUrl: string;
-  appleMusicUrl: string;
-  youtubeUrl: string;
-  bpm: number;
-  key: string;
-  duration: string;
-  vibe: string;
-  lyricsSnippet?: string;
+  source: 'spotify' | 'artist' | 'distributor';
+  verifiedOn?: string;
+  releaseDate?: string;
+  announcedDate?: string;
+  collection?: string;
+  coverImage?: string;
+  spotifyUri?: string;
+  spotifyListings?: string[];
+  appleMusicUrl?: string;
+  youtubeUrl?: string;
+  musicVideoUrl?: string;
+  preSaveUrl?: string;
+  durationMs?: number;
+  isrc?: string;
+  upc?: string;
 }
 
 export interface ArchiveItem {
@@ -27,50 +34,4 @@ export interface ArchiveItem {
   aspect: 'square' | 'portrait' | 'landscape';
   videoUrl?: string;
   tag: string;
-}
-
-export interface SpotifyOEmbedResponse {
-  html: string;
-  width: number;
-  height: number;
-  version: string;
-  provider_name: string;
-  provider_url: string;
-  type: string;
-  title: string;
-  thumbnail_url?: string;
-  thumbnail_width?: number;
-  thumbnail_height?: number;
-  iframe_url?: string;
-}
-
-export interface SpotifyEmbedController {
-  loadUri: (uri: string) => void;
-  play: () => void;
-  pause: () => void;
-  resume: () => void;
-  togglePlay: () => void;
-  seek: (seconds: number) => void;
-  destroy: () => void;
-  addListener: (event: string, callback: (data: unknown) => void) => void;
-}
-
-export interface SpotifyIFrameAPI {
-  createController: (
-    element: HTMLElement,
-    options: {
-      uri?: string;
-      url?: string;
-      width?: string | number;
-      height?: string | number;
-    },
-    callback: (controller: SpotifyEmbedController) => void
-  ) => void;
-}
-
-declare global {
-  interface Window {
-    onSpotifyIframeApiReady?: (IFrameAPI: SpotifyIFrameAPI) => void;
-    SpotifyIFrameAPI?: SpotifyIFrameAPI;
-  }
 }

@@ -1,38 +1,21 @@
-import { Track, ArchiveItem } from '../types';
+import type { Track, ArchiveItem } from '../types/index.ts';
+import { statusLabel } from './releaseUtils.ts';
 
 export const ARTIST_INFO = {
   name: 'ASHWIN AZER',
   legalName: 'Ashwin Ramesh',
   alias: 'Lucid ASH',
   genre: 'Contemporary R&B // Melodic Hip-Hop // Alternative R&B',
-  era: '2026 // NERAM & THE AZER ERA',
+  era: 'NERAM & THE AZER ERA',
   label: 'Monadelta Productions',
   status: 'ACTIVE // BROADCASTING ON SPOTIFY',
   location: 'Coimbatore, India // Global',
   coordinates: '11.0168° N, 76.9558° E',
   pressEmail: 'ashwinazer@gmail.com',
-  featuredQuote: '“Want to get overly famous and fake my death” — Juice WRLD',
-  manifesto: `Music is more than sound for Ashwin Azer—it's a destiny. Merging the raw, subterranean weight of contemporary R&B with razor-sharp melodic hip-hop cadence, Azer crafts sonics that explore the friction and euphoria of modern life. His approach embraces experimentation and boundary-pushing, blending traditional cultural roots with a modern edge to tell stories that reflect the evolution of his sound.`,
-  neramAnnouncement: {
-    title: 'Ashwin Azer Announces New Release “Neram”',
-    collaborators: 'Reymen Rodericks × Ashwin Azer × Havoc Surya',
-    releaseDate: 'November 24, 2026',
-    origin: 'Coimbatore, India',
-    coverImage: '/images/neram-cover.jpg',
-    story: `Ashwin Azer will release “Neram” on November 24, 2026. Hailing from Coimbatore, India, the new track marks a meaningful moment for the artist: it was the first song he ever composed, written while he was in 10th grade.
-
-“Neram” carries the foundation of Ashwin Azer’s creative journey, revisiting an early composition that reflects the beginnings of his evolving sound. The release arrives as a personal milestone, connecting the artist’s earliest songwriting experience with his present-day musical identity.
-
-Ashwin Azer’s music draws from cultural roots and lived experience, transforming raw emotion into tracks designed to resonate deeply. His approach embraces experimentation and boundary-pushing, blending traditional influences with a modern edge to tell stories that reflect the evolution of his sound.`,
-    quote: '“Want to get overly famous and fake my death” — Juice WRLD',
-    pressContact: 'ashwinazer@gmail.com'
-  },
+  manifesto: `Music is more than sound for Ashwin Azer—it's a destiny. Merging contemporary R&B with melodic hip-hop cadence, Azer crafts music exploring the friction and euphoria of modern life. His approach blends cultural roots with a modern edge.`,
   accolades: [
-    'Upcoming Releases: “Neram” (Nov 24, 2026), “Promise” (2026), “Iravin Nizhal” (2026)',
-    'Origin: First song ever composed, written in 10th grade in Coimbatore, India',
     'WallMag Rap Awards 2026 — Top 250 Creator Nominee',
-    'Founder & Principal Sound Architect at Monadelta Productions',
-    'Self-produced discography exceeding 500,000+ organic streams'
+    'Founder & Principal Sound Architect at Monadelta Productions'
   ],
   links: {
     spotify: 'https://open.spotify.com/artist/6M1VSmwtcuwS1DnvXTGk7P',
@@ -48,259 +31,253 @@ Ashwin Azer’s music draws from cultural roots and lived experience, transformi
   }
 };
 
+
+// Spotify identities, credits and track durations checked on 2026-12-22.
+// Distributor-only fields (exact dates, ISRC/UPC, store links) are omitted until supplied.
 export const TRACKS: Track[] = [
   {
-    id: 'one-side',
-    title: 'One Side Nee One Side Naan',
-    releaseYear: '2026',
-    type: 'SINGLE',
-    catalogNumber: 'CAT# AZR-001-OSN',
-    coverImage: '/images/ashwin-portrait-closeup.jpg',
-    spotifyUri: 'spotify:track:4hGOmD42QWQN7xrWaCV52e',
-    spotifyUrl: 'https://open.spotify.com/track/4hGOmD42QWQN7xrWaCV52e',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: 'Lucid ASH, Ashwin Azer. The breakout hit single exploring melodic vulnerability, contemporary R&B cadence, and heartfelt emotion.',
-    bpm: 110,
-    key: 'G# Minor',
-    duration: '03:12',
-    vibe: 'Contemporary R&B // Melodic Vulnerability',
-    lyricsSnippet: 'One side nee, one side naan... echoes in the night.'
+    "id": "one-side",
+    "title": "One Side Nee One Side Naan",
+    "type": "SINGLE",
+    "status": "released",
+    "artists": [
+      "Lucid ASH",
+      "Ashwin Azer"
+    ],
+    "description": "A collaboration by Lucid ASH and Ashwin Azer.",
+    "spotifyUri": "spotify:track:4hGOmD42QWQN7xrWaCV52e",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "durationMs": 180000
   },
   {
-    id: 'neram',
-    title: 'Neram',
-    releaseYear: 'Nov 24, 2026',
-    type: 'UPCOMING',
-    catalogNumber: 'CAT# AZR-002-NRM',
-    coverImage: '/images/neram-cover.jpg',
-    spotifyUri: 'spotify:track:4hGOmD42QWQN7xrWaCV52e',
-    spotifyUrl: 'https://open.spotify.com/track/4hGOmD42QWQN7xrWaCV52e',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: 'Reymen Rodericks × Ashwin Azer × Havoc Surya. The foundational genesis of Ashwin Azer\'s creative journey. The very first song he ever composed, written while in 10th grade in Coimbatore, India. Drops November 24, 2026.',
-    bpm: 118,
-    key: 'E Minor',
-    duration: '03:15',
-    vibe: 'Genesis Composition // Cultural Roots // Coimbatore Origins',
-    lyricsSnippet: 'Want to get overly famous and fake my death — Juice WRLD'
+    "id": "neram",
+    "title": "Neram",
+    "type": "SINGLE",
+    "status": "released",
+    "artists": [
+      "Ashwin Azer",
+      "Reymen Rodericks",
+      "Havoc Surya"
+    ],
+    "description": "The first song Ashwin Azer composed, written while he was in 10th grade in Coimbatore, India.",
+    "spotifyUri": "spotify:track:3MLTkpVTUFQn2vfJ6TIXeS",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "durationMs": 158555,
+    "coverImage": "/images/neram-cover.jpg",
+    "announcedDate": "2026-11-24"
   },
   {
-    id: 'promise',
-    title: 'Promise',
-    releaseYear: '2026',
-    type: 'UPCOMING',
-    catalogNumber: 'CAT# AZR-003-PRM',
-    coverImage: '/images/promise-cover.jpg',
-    spotifyUri: 'spotify:artist:6M1VSmwtcuwS1DnvXTGk7P',
-    spotifyUrl: 'https://open.spotify.com/artist/6M1VSmwtcuwS1DnvXTGk7P',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: 'Upcoming 2026 release. Late-night emotional vulnerability, heartfelt promises, and melodic contemporary R&B.',
-    bpm: 112,
-    key: 'F# Minor',
-    duration: '03:08',
-    vibe: 'Contemporary R&B // Late-Night Vows',
-    lyricsSnippet: 'I made a promise in the midnight air... won\'t ever let it fade.'
+    "id": "promise",
+    "title": "Promise",
+    "type": "SINGLE",
+    "status": "released",
+    "artists": [
+      "Ashwin Azer",
+      "Ashlesha"
+    ],
+    "description": "A collaboration by Ashwin Azer and Ashlesha.",
+    "spotifyUri": "spotify:track:5WwqvvhmMkYcVDvCw3QCWF",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "durationMs": 134955,
+    "coverImage": "/images/promise-cover.jpg"
   },
   {
-    id: 'iravin-nizhal',
-    title: 'Iravin Nizhal',
-    releaseYear: '2026',
-    type: 'UPCOMING',
-    catalogNumber: 'CAT# AZR-004-IRN',
-    coverImage: '/images/iravin-nizhal-cover.jpg',
-    spotifyUri: 'spotify:artist:6M1VSmwtcuwS1DnvXTGk7P',
-    spotifyUrl: 'https://open.spotify.com/artist/6M1VSmwtcuwS1DnvXTGk7P',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: 'Upcoming 2026 release. "Shadow of the Night" explores midnight atmospheric trap, introspective Tamil cadence, and moody melodic textures.',
-    bpm: 126,
-    key: 'D# Minor',
-    duration: '03:10',
-    vibe: 'Midnight Tamil Trap // Atmospheric Shadow Wave',
-    lyricsSnippet: 'Iravin Nizhal... wandering through Coimbatore shadows alone.'
+    "id": "iravin-nizhal",
+    "title": "Iravin Nizhal",
+    "type": "SINGLE",
+    "status": "released",
+    "artists": [
+      "Ashwin Azer"
+    ],
+    "description": "Iravin Nizhal by Ashwin Azer, with an official music video on Spotify.",
+    "spotifyUri": "spotify:track:73o0Hr3C7zQGUF0TY1kw1C",
+    "musicVideoUrl": "https://open.spotify.com/track/73o0Hr3C7zQGUF0TY1kw1C",
+    "durationMs": 116160,
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "coverImage": "/images/iravin-nizhal-cover.jpg"
   },
   {
-    id: '27club',
-    title: '27club',
-    releaseYear: '2026',
-    type: 'SINGLE',
-    catalogNumber: 'CAT# AZR-005-27C',
-    coverImage: '/images/27club-cover.jpg',
-    spotifyUri: 'spotify:track:3ZdkyAPaVISRuPCFCC5FJf',
-    spotifyUrl: 'https://open.spotify.com/track/3ZdkyAPaVISRuPCFCC5FJf',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: 'An emotionally charged tribute channeling the vulnerability of Juice WRLD, addressing youthful angst and musical immortality.',
-    bpm: 130,
-    key: 'F Minor',
-    duration: '03:04',
-    vibe: 'Emo Trap // Lucid Introspection',
-    lyricsSnippet: 'Living fast, chasing dreams before the 27 club calls.'
+    "id": "27club",
+    "title": "27club",
+    "type": "TRACK",
+    "status": "released",
+    "artists": [
+      "Ashwin Azer"
+    ],
+    "description": "A track from The Azer (Vol.2).",
+    "spotifyUri": "spotify:track:3ZdkyAPaVISRuPCFCC5FJf",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "collection": "The Azer (Vol.2)",
+    "durationMs": 170496,
+    "coverImage": "/images/27club-cover.jpg"
   },
   {
-    id: 'maserati',
-    title: 'MASERATI',
-    releaseYear: '2026',
-    type: 'SINGLE',
-    catalogNumber: 'CAT# AZR-006-MST',
-    coverImage: '/images/maserati-cover.jpg',
-    spotifyUri: 'spotify:track:4xQNc3hCGMUkYEn9arrIgX',
-    spotifyUrl: 'https://open.spotify.com/track/4xQNc3hCGMUkYEn9arrIgX',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: 'Sleek, atmospheric midnight anthem featuring punchy drums, gliding 808s, and effortless melodic bravado.',
-    bpm: 128,
-    key: 'C# Minor',
-    duration: '02:52',
-    vibe: 'Midnight Trap // Cyberpunk Velocity',
-    lyricsSnippet: 'Gliding through neon rain in a Maserati coupe.'
+    "id": "maserati",
+    "title": "MASERATI - Radio edit",
+    "type": "TRACK",
+    "status": "released",
+    "artists": [
+      "Ashwin Azer"
+    ],
+    "description": "Radio edit from The Azer (Vol.2).",
+    "spotifyUri": "spotify:track:4xQNc3hCGMUkYEn9arrIgX",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "collection": "The Azer (Vol.2)",
+    "durationMs": 239854,
+    "coverImage": "/images/maserati-cover.jpg"
   },
   {
-    id: 'nee-dhan-en-beat',
-    title: 'Nee Dhan En Beat',
-    releaseYear: '2026',
-    type: 'SINGLE',
-    catalogNumber: 'CAT# AZR-007-NDB',
-    coverImage: '/images/nee-dhan-en-beat-cover.jpg',
-    spotifyUri: 'spotify:track:0erWFHFEj4wOeOG5gg7Cu5',
-    spotifyUrl: 'https://open.spotify.com/track/0erWFHFEj4wOeOG5gg7Cu5',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: 'Ashwin Azer & Wynn Zariah. Heartfelt love song crafted inside Monadelta Studios, blending live acoustic chords with modern 808 rhythms.',
-    bpm: 116,
-    key: 'E Major',
-    duration: '03:14',
-    vibe: 'Romantic R&B // Monadelta Analog Warmth',
-    lyricsSnippet: 'Nee dhan en beat... every heartbeat syncs with your voice.'
+    "id": "nee-dhan-en-beat",
+    "title": "Neethaan en beat",
+    "type": "TRACK",
+    "status": "released",
+    "artists": [
+      "Ashwin Azer",
+      "Wynn Zariah"
+    ],
+    "description": "A collaboration by Ashwin Azer and Wynn Zariah.",
+    "spotifyUri": "spotify:track:0erWFHFEj4wOeOG5gg7Cu5",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "collection": "The Azer (Vol.2)",
+    "durationMs": 201522,
+    "coverImage": "/images/nee-dhan-en-beat-cover.jpg"
   },
   {
-    id: 'the-azer-vol2',
-    title: 'THE AZER (VOL. 2)',
-    releaseYear: '2026',
-    type: 'ALBUM',
-    catalogNumber: 'CAT# AZR-LP-002',
-    coverImage: '/images/the-azer-vol2-cover.jpg',
-    spotifyUri: 'spotify:album:3Py11nFq6mHTt4QJrKdMj8',
-    spotifyUrl: 'https://open.spotify.com/album/3Py11nFq6mHTt4QJrKdMj8',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: 'The monumental 16-track compilation showcasing Azer\'s sonic breadth across alternative hip-hop, R&B, and experimental trap.',
-    bpm: 128,
-    key: 'F Minor',
-    duration: '48:20',
-    vibe: 'Metropolitan Cyber-Pop // Experimental Trap Wave'
+    "id": "the-azer-vol2",
+    "title": "The Azer (Vol.2)",
+    "type": "ALBUM",
+    "status": "released",
+    "artists": [
+      "Ashwin Azer"
+    ],
+    "description": "An album by Ashwin Azer.",
+    "spotifyUri": "spotify:album:3Py11nFq6mHTt4QJrKdMj8",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "coverImage": "/images/the-azer-vol2-cover.jpg"
   },
   {
-    id: 'ashlesha',
-    title: 'Ashlesha',
-    releaseYear: '2026',
-    type: 'SINGLE',
-    catalogNumber: 'CAT# AZR-008-ASL',
-    coverImage: '/images/ashlesha-cover.jpg',
-    spotifyUri: 'spotify:track:5LmzmhAhFyOsATupi3pvJ9',
-    spotifyUrl: 'https://open.spotify.com/track/5LmzmhAhFyOsATupi3pvJ9',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: '“Some Conversations Never End...” Intimate romantic single capturing starry night conversations and gentle guitar melodies.',
-    bpm: 98,
-    key: 'G Major',
-    duration: '03:02',
-    vibe: 'Warm Indie R&B // Starry Conversations',
-    lyricsSnippet: 'Under the Ashlesha stars... whispering truths till dawn.'
+    "id": "ashlesha",
+    "title": "Ashlesha",
+    "type": "TRACK",
+    "status": "released",
+    "artists": [
+      "Ashwin Azer",
+      "Ashlesha"
+    ],
+    "description": "A track from Legends and Lovers (Deluxe edition).",
+    "spotifyUri": "spotify:track:5LmzmhAhFyOsATupi3pvJ9",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "collection": "Legends and Lovers (Deluxe edition)",
+    "durationMs": 69750,
+    "coverImage": "/images/ashlesha-cover.jpg"
   },
   {
-    id: 'illuminaty',
-    title: 'Illuminaty',
-    releaseYear: '2026',
-    type: 'SINGLE',
-    catalogNumber: 'CAT# AZR-009-ILM',
-    coverImage: '/images/illuminaty-cover.jpg',
-    spotifyUri: 'spotify:track:2mnVREVjYy8QD7LCLuegKO',
-    spotifyUrl: 'https://open.spotify.com/track/2mnVREVjYy8QD7LCLuegKO',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: 'Ashwin Azer & Wa\'Cali. Mystical trap anthem exploring spiritual awareness, power, and sacred geometry over distorted sub-bass.',
-    bpm: 134,
-    key: 'B Minor',
-    duration: '02:48',
-    vibe: 'Dark Sacred Trap // Luminous Power Wave',
-    lyricsSnippet: 'Eyes wide open in the dark, seeing through the golden light.'
+    "id": "illuminaty",
+    "title": "Illuminaty",
+    "type": "TRACK",
+    "status": "released",
+    "artists": [
+      "Wa’Cali",
+      "Ashwin Azer"
+    ],
+    "description": "A collaboration by Wa’Cali and Ashwin Azer.",
+    "spotifyUri": "spotify:track:2mnVREVjYy8QD7LCLuegKO",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "collection": "The Azer (Vol.2)",
+    "durationMs": 67008,
+    "coverImage": "/images/illuminaty-cover.jpg"
   },
   {
-    id: 'confession',
-    title: 'Confession (The Letter to Burn)',
-    releaseYear: '2026',
-    type: 'SINGLE',
-    catalogNumber: 'CAT# AZR-010-CFS',
-    coverImage: '/images/confession-cover.jpg',
-    spotifyUri: 'spotify:track:1iKLrOIPCvO7STPxkpZzyx',
-    spotifyUrl: 'https://open.spotify.com/track/1iKLrOIPCvO7STPxkpZzyx',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: 'Raw introspection and emotional release featuring Wynn Zariah. Acoustic minimalism meeting heart-wrenching confessions.',
-    bpm: 92,
-    key: 'D Minor',
-    duration: '03:26',
-    vibe: 'Raw Acoustic Introspection // The Letter to Burn',
-    lyricsSnippet: 'Write it down, let it burn, so the embers carry the truth.'
+    "id": "confession",
+    "title": "Confession",
+    "type": "TRACK",
+    "status": "released",
+    "artists": [
+      "Ashwin Azer",
+      "Wynn Zariah"
+    ],
+    "description": "A collaboration by Ashwin Azer and Wynn Zariah.",
+    "spotifyUri": "spotify:track:1iKLrOIPCvO7STPxkpZzyx",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "collection": "The Azer (Vol.2)",
+    "durationMs": 130576,
+    "coverImage": "/images/confession-cover.jpg"
   },
   {
-    id: 'marupiravi',
-    title: 'Marupiravi',
-    releaseYear: '2026',
-    type: 'ALBUM',
-    catalogNumber: 'CAT# AZR-EP-001',
-    coverImage: '/images/marupiravi-cover.jpg',
-    spotifyUri: 'spotify:album:7IMuk0MbUVRBfbw5nW9GsZ',
-    spotifyUrl: 'https://open.spotify.com/album/7IMuk0MbUVRBfbw5nW9GsZ',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: '“Rebirth”. A psychedelic sonic journey exploring mortality, cosmic connection, and artistic reinvention across 10 tracks.',
-    bpm: 120,
-    key: 'C Minor',
-    duration: '28:15',
-    vibe: 'Psychedelic Rebirth // Cosmic Emo Rap'
+    "id": "marupiravi",
+    "title": "Marupiravi",
+    "type": "ALBUM",
+    "status": "released",
+    "artists": [
+      "Ashwin Azer"
+    ],
+    "description": "An album by Ashwin Azer.",
+    "spotifyUri": "spotify:album:7IMuk0MbUVRBfbw5nW9GsZ",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "coverImage": "/images/marupiravi-cover.jpg"
   },
   {
-    id: 'oxy',
-    title: 'OXY',
-    releaseYear: '2026',
-    type: 'SINGLE',
-    catalogNumber: 'CAT# AZR-011-OXY',
-    coverImage: '/images/oxy-cover.jpg',
-    spotifyUri: 'spotify:track:4hdOpg13VIVB5zIJBG3Vfo',
-    spotifyUrl: 'https://open.spotify.com/track/4hdOpg13VIVB5zIJBG3Vfo',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: 'Ethereal ambient single from "Marupiravi". Shimmering reverb, weightless vocals, and hypnotic electronic pulses.',
-    bpm: 104,
-    key: 'F# Minor',
-    duration: '02:44',
-    vibe: 'Ethereal Ambient Trap // Weightless Drift',
-    lyricsSnippet: 'Breathing in the pure oxygen of new beginnings.'
+    "id": "oxy",
+    "title": "OXY - Solo Version",
+    "type": "TRACK",
+    "status": "released",
+    "artists": [
+      "Ashwin Azer"
+    ],
+    "description": "The solo version from Marupiravi.",
+    "spotifyUri": "spotify:track:4hdOpg13VIVB5zIJBG3Vfo",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "collection": "Marupiravi",
+    "durationMs": 158241,
+    "coverImage": "/images/oxy-cover.jpg"
   },
   {
-    id: 'the-azer-pixel',
-    title: 'THE AZER (Classic)',
-    releaseYear: '2026',
-    type: 'ALBUM',
-    catalogNumber: 'CAT# AZR-LP-001',
-    coverImage: '/images/the-azer-pixel-cover.jpg',
-    spotifyUri: 'spotify:album:0MwdLbvV0Nvc2TNNo6y7ld',
-    spotifyUrl: 'https://open.spotify.com/album/0MwdLbvV0Nvc2TNNo6y7ld',
-    appleMusicUrl: 'https://music.apple.com/artist/1497428225',
-    youtubeUrl: 'https://www.youtube.com/@ashwinazer',
-    description: 'The definitive 10-track magnum opus featuring "Onnula di", "Kadhal Raagam", "CRYSTALS", "Heatwaves", and "SLOW MOTION".',
-    bpm: 120,
-    key: 'C Minor',
-    duration: '31:40',
-    vibe: 'Magnum Opus // Contemporary R&B / Hip-Hop'
+    "id": "the-azer-pixel",
+    "title": "THE AZER",
+    "type": "ALBUM",
+    "status": "released",
+    "artists": [
+      "Ashwin Azer"
+    ],
+    "description": "An album by Ashwin Azer.",
+    "spotifyUri": "spotify:album:0MwdLbvV0Nvc2TNNo6y7ld",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22",
+    "coverImage": "/images/the-azer-pixel-cover.jpg"
+  },
+  {
+    "id": "destiny",
+    "title": "DESTINY",
+    "type": "ALBUM",
+    "status": "released",
+    "artists": [
+      "Ashwin Azer",
+      "Wa’Cali"
+    ],
+    "description": "An album credited to Ashwin Azer and Wa’Cali.",
+    "spotifyUri": "spotify:album:4eipwaoJfbKEuwdZdaORQT",
+    "source": "spotify",
+    "verifiedOn": "2026-12-22"
   }
 ];
 
-export const ARCHIVE_ITEMS: ArchiveItem[] = [
+export const FEATURED_RELEASE = TRACKS.find(track => track.id === 'neram')!;
+
+export function getArchiveItems(): ArchiveItem[] {
+  return [
   {
     id: 'arch-vevo',
     title: 'ASHWIN AZER // VEVO VISUAL SAGA',
@@ -332,66 +309,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     tag: 'CLOSEUP'
   },
   {
-    id: 'arch-neram',
-    title: '“NERAM” // OFFICIAL MASTER COVER',
-    type: 'COVER ART',
-    year: 'NOV 2026',
-    image: '/images/neram-cover.jpg',
-    caption: 'Reymen Rodericks × Ashwin Azer × Havoc Surya — "Neram". First song ever composed, written in 10th grade in Coimbatore. Drops Nov 24, 2026.',
-    aspect: 'square',
-    tag: 'NEW SINGLE'
-  },
-  {
-    id: 'arch-promise',
-    title: '“PROMISE” // UPCOMING 2026 SINGLE',
-    type: 'COVER ART',
-    year: '2026',
-    image: '/images/promise-cover.jpg',
-    caption: 'Official cover art for upcoming single "Promise". In-development release scheduled for 2026 broadcast.',
-    aspect: 'square',
-    tag: 'UPCOMING SINGLE'
-  },
-  {
-    id: 'arch-iravin-nizhal',
-    title: '“IRAVIN NIZHAL” // OFFICIAL MASTER ARTWORK',
-    type: 'COVER ART',
-    year: '2026',
-    image: '/images/iravin-nizhal-cover.jpg',
-    caption: 'Official master artwork for upcoming 2026 single "Iravin Nizhal" (Shadow of the Night). Midnight atmospheric sound design.',
-    aspect: 'square',
-    tag: 'UPCOMING SINGLE'
-  },
-  {
-    id: 'arch-the-azer-vol2',
-    title: 'THE AZER (VOL. 2) // CYBER METROPOLIS',
-    type: 'COVER ART',
-    year: '2026',
-    image: '/images/the-azer-vol2-cover.jpg',
-    caption: 'Retrofuturistic anime city pop sleeve featuring Ashwin Azer in red glasses over glowing neon transit lines.',
-    aspect: 'square',
-    tag: 'ALBUM ART'
-  },
-  {
-    id: 'arch-27club',
-    title: '27 CLUB // GOTHIC ROCK TRAP SLEEVE',
-    type: 'COVER ART',
-    year: '2026',
-    image: '/images/27club-cover.jpg',
-    caption: 'Angel wings, Fender Stratocaster, candles, and vintage vinyl tribute honoring Juice WRLD.',
-    aspect: 'square',
-    tag: 'SINGLE ART'
-  },
-  {
-    id: 'arch-maserati',
-    title: 'MASERATI // CYBERPUNK NOIR',
-    type: 'COVER ART',
-    year: '2026',
-    image: '/images/maserati-cover.jpg',
-    caption: 'Neon rain-slicked boulevard showcase for the anthemic trap single "MASERATI".',
-    aspect: 'square',
-    tag: 'SINGLE ART'
-  },
-  {
     id: 'arch-studio-console',
     title: 'MONADELTA STUDIOS // HARDWARE DECK',
     type: 'STUDIO ARCHIVE',
@@ -400,46 +317,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     caption: 'Moog analog synthesizer, acoustic guitar, and monitoring rig inside Monadelta Productions for "Nee Dhan En Beat".',
     aspect: 'square',
     tag: 'STUDIO LOG'
-  },
-  {
-    id: 'arch-marupiravi',
-    title: 'MARUPIRAVI // PSYCHEDELIC DRIFT',
-    type: 'COVER ART',
-    year: '2026',
-    image: '/images/marupiravi-cover.jpg',
-    caption: 'Melting universe, violet lean cascade, and celestial Earth illustration for the transformative project "Marupiravi".',
-    aspect: 'square',
-    tag: 'ALBUM ART'
-  },
-  {
-    id: 'arch-illuminaty',
-    title: 'ILLUMINATY // SACRED GEOMETRY',
-    type: 'COVER ART',
-    year: '2026',
-    image: '/images/illuminaty-cover.jpg',
-    caption: 'Golden pyramid and luminous all-seeing eye design for "Illuminaty" with Wa\'Cali.',
-    aspect: 'square',
-    tag: 'SINGLE ART'
-  },
-  {
-    id: 'arch-confession',
-    title: 'CONFESSION // THE LETTER TO BURN',
-    type: 'COVER ART',
-    year: '2026',
-    image: '/images/confession-cover.jpg',
-    caption: 'Cyan textured parchment and handwritten letter styling for the vulnerable single "Confession".',
-    aspect: 'square',
-    tag: 'SINGLE ART'
-  },
-  {
-    id: 'arch-ashlesha',
-    title: 'ASHLESHA // CITY OF LIGHTS',
-    type: 'COVER ART',
-    year: '2026',
-    image: '/images/ashlesha-cover.jpg',
-    caption: '“Some Conversations Never End...” Warm bokeh and romantic anime narrative artwork.',
-    aspect: 'square',
-    tag: 'SINGLE ART'
   },
   {
     id: 'arch-simpsons-car',
@@ -461,14 +338,13 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     aspect: 'square',
     tag: 'PRODUCER CREDIT'
   },
-  {
-    id: 'arch-pixel-azer',
-    title: 'THE AZER // 8-BIT RETROFUTURISM',
-    type: 'COVER ART',
-    year: '2026',
-    image: '/images/the-azer-pixel-cover.jpg',
-    caption: 'Pixel art chiptune tribute featuring Ashwin Azer against a neon sunset horizon.',
-    aspect: 'square',
-    tag: 'PIXEL ART'
-  }
-];
+    ...TRACKS.flatMap((track): ArchiveItem[] => track.coverImage && track.id !== 'one-side' ? [{
+      id: `arch-${track.id}`, title: track.title, type: track.musicVideoUrl ? 'MUSIC VIDEO' : 'COVER ART',
+      year: track.releaseDate?.slice(0, 4) ?? 'DATE TBC', image: track.coverImage,
+      caption: `${track.artists.join(' × ')} — ${track.description}`,
+      aspect: 'square', tag: track.musicVideoUrl ? 'MUSIC VIDEO' : statusLabel(track), videoUrl: track.musicVideoUrl
+    }] : [])
+  ];
+}
+
+export const ARCHIVE_ITEMS = getArchiveItems();

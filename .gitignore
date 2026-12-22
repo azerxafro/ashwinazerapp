@@ -24,8 +24,6 @@ dist-ssr
 .vercel
 .env*.local
 
-# Workflows requiring elevated GitHub OAuth scope
-.github/workflows/
 
 # Local backup copies
 *copy*
