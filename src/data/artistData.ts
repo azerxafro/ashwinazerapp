@@ -36,6 +36,41 @@ export const ARTIST_INFO = {
 // Distributor-only fields (exact dates, ISRC/UPC, store links) are omitted until supplied.
 export const TRACKS: Track[] = [
   {
+    "id": "kanni-theevu-ponnu",
+    "title": "Kanni Theevu Ponnu",
+    "type": "SINGLE",
+    "status": "released",
+    "artists": ["Ashwin Azer"],
+    "description": "Kanni Theevu Ponnu by Ashwin Azer, released 26 December 2026.",
+    "spotifyUri": "spotify:album:0WNqhbPVK6DTMTU7l3DnTZ",
+    "source": "spotify",
+    "verifiedOn": "2026-12-26"
+  },
+  {
+    "id": "mannichupiya-subithra",
+    "title": "Mannichupiya? (Subithra)",
+    "type": "SINGLE",
+    "status": "released",
+    "artists": ["Lucid ASH", "Ashwin Azer"],
+    "description": "Tamil Hip-Hop/Rap single by Lucid ASH featuring Ashwin Azer. ISRC INN2I2673982, UPC 8909571364592, Ace Record House / MonaDelta Productions.",
+    "spotifyUri": "spotify:track:5buM9eTBVTKz54kL3ub07S",
+    "source": "spotify",
+    "verifiedOn": "2026-12-26",
+    "durationMs": 155000
+  },
+  {
+    "id": "mannichupiya",
+    "title": "Mannichupiya?",
+    "type": "SINGLE",
+    "status": "released",
+    "artists": ["Lucid ASH"],
+    "description": "Tamil Hip-Hop/Rap single by Lucid ASH. ISRC INN2I2673978, UPC 8909571364554, Ace Record House / MonaDelta Productions.",
+    "spotifyUri": "spotify:track:736HkEIL64VpPYdINeUH3q",
+    "source": "spotify",
+    "verifiedOn": "2026-12-26",
+    "durationMs": 155000
+  },
+  {
     "id": "one-side",
     "title": "One Side Nee One Side Naan",
     "type": "SINGLE",
