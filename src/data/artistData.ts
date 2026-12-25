@@ -40,8 +40,8 @@ export const TRACKS: Track[] = [
     "title": "Kanni Theevu Ponnu",
     "type": "SINGLE",
     "status": "released",
-    "artists": ["Ashwin Azer"],
-    "description": "Kanni Theevu Ponnu by Ashwin Azer, released 26 December 2026.",
+    "artists": ["Ashwin Azer", "Wa’Cali"],
+    "description": "Kanni Theevu Ponnu by Ashwin Azer x Wa’Cali, released 26 December 2026.",
     "spotifyUri": "spotify:album:0WNqhbPVK6DTMTU7l3DnTZ",
     "source": "spotify",
     "verifiedOn": "2026-12-26"
