@@ -16,7 +16,8 @@ test('catalog IDs and Spotify recording IDs are unique; artwork exists', () => {
     for (const uri of [track.spotifyUri, ...(track.spotifyListings ?? [])].filter(Boolean)) {
       assert.ok(spotifyUrl(uri), uri);
       assert.ok(!uris.has(uri), `Duplicate Spotify URI: ${uri}`); uris.add(uri);
-      assert.equal(uri.startsWith('spotify:album:'), ['ALBUM','EP'].includes(track.type), track.title);
+      if (['ALBUM', 'EP'].includes(track.type)) assert.ok(uri.startsWith('spotify:album:'), track.title);
+      if (track.type === 'TRACK') assert.ok(uri.startsWith('spotify:track:'), track.title);
     }
     if (track.status === 'released') assert.ok(track.spotifyUri || track.spotifyListings?.length, track.title);
     for (const url of [track.appleMusicUrl, track.youtubeUrl, track.musicVideoUrl, track.preSaveUrl].filter(Boolean)) {
@@ -27,6 +28,14 @@ test('catalog IDs and Spotify recording IDs are unique; artwork exists', () => {
     if (track.releaseDate) assert.ok(releaseDateLabel(track));
   }
   for (const item of ARCHIVE_ITEMS) assert.ok(existsSync('public' + item.image), item.image);
+});
+test('recovered release cover art is present in the catalog and archive', () => {
+  for (const id of ['one-side', 'destiny', 'promise']) {
+    const track = TRACKS.find(t => t.id === id);
+    assert.equal(track.coverImage, `/images/${id}-cover.jpg`);
+    assert.ok(existsSync('public' + track.coverImage));
+    assert.ok(ARCHIVE_ITEMS.some(item => item.id === `arch-${id}` && item.image === track.coverImage));
+  }
 });
 test('correct release identity and confirmed video stay linked', () => {
   const neram = TRACKS.find(t => t.id === 'neram');
@@ -50,6 +59,6 @@ test('invalid or artist URIs never fall back to another recording', () => {
   assert.equal(spotifyUrl(), undefined);
   assert.equal(spotifyUrl('spotify:artist:6M1VSmwtcuwS1DnvXTGk7P'), undefined);
   assert.equal(spotifyUrl('https://evil.example/track/id'), undefined);
-  assert.equal(spotifyUrl(TRACKS[0].spotifyUri, true), 'https://open.spotify.com/embed/track/4hGOmD42QWQN7xrWaCV52e');
+  assert.equal(spotifyUrl(TRACKS.find(t => t.id === 'one-side').spotifyUri, true), 'https://open.spotify.com/embed/track/4hGOmD42QWQN7xrWaCV52e');
   assert.equal(formatDuration(116160), '1:56');
 });

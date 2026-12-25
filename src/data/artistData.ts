@@ -75,6 +75,7 @@ export const TRACKS: Track[] = [
   },
   {
     "id": "one-side",
+    "coverImage": "/images/one-side-cover.jpg",
     "title": "One Side Nee One Side Naan",
     "type": "SINGLE",
     "status": "released",
@@ -298,6 +299,7 @@ export const TRACKS: Track[] = [
   },
   {
     "id": "destiny",
+    "coverImage": "/images/destiny-cover.jpg",
     "title": "DESTINY",
     "type": "ALBUM",
     "status": "released",
@@ -376,7 +378,7 @@ export function getArchiveItems(): ArchiveItem[] {
     aspect: 'square',
     tag: 'PRODUCER CREDIT'
   },
-    ...TRACKS.flatMap((track): ArchiveItem[] => track.coverImage && track.id !== 'one-side' ? [{
+    ...TRACKS.flatMap((track): ArchiveItem[] => track.coverImage ? [{
       id: `arch-${track.id}`, title: track.title, type: track.musicVideoUrl ? 'MUSIC VIDEO' : 'COVER ART',
       year: track.releaseDate?.slice(0, 4) ?? 'DATE TBC', image: track.coverImage,
       caption: `${track.artists.join(' × ')} — ${track.description}`,

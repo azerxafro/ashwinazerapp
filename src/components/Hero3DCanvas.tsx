@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import {
   TesseractState,
@@ -15,6 +15,7 @@ interface Hero3DCanvasProps {
 
 export const Hero3DCanvas: React.FC<Hero3DCanvasProps> = ({ onAudioPeak }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -30,15 +31,30 @@ export const Hero3DCanvas: React.FC<Hero3DCanvasProps> = ({ onAudioPeak }) => {
     camera.position.set(0, 0, 5.0);
 
     // Renderer with strict performance budget (dpr 1 - 1.5)
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance'
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+    } catch {
+      // WebGL is optional: the rest of the site must still render.
+      setFallback(true);
+      return;
+    }
+    setFallback(false);
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.setClearColor(0xeeff00, 0); // Transparent so acid yellow canvas shines
     container.appendChild(renderer.domElement);
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      cancelAnimationFrame(animationFrameId);
+      renderer.domElement.style.display = 'none';
+      setFallback(true);
+    };
+    renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
 
     // 1. TESSERACT 4D HYPERCUBE
     const tesseractState: TesseractState = {
@@ -286,6 +302,7 @@ export const Hero3DCanvas: React.FC<Hero3DCanvasProps> = ({ onAudioPeak }) => {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
       window.removeEventListener('mousemove', handlePointerMove);
       window.removeEventListener('touchmove', handleTouchMove);
       window.removeEventListener('deviceorientation', handleDeviceOrientation);
@@ -313,7 +330,15 @@ export const Hero3DCanvas: React.FC<Hero3DCanvasProps> = ({ onAudioPeak }) => {
     <div
       ref={containerRef}
       className="relative w-full h-[620px] md:h-[720px] flex items-center justify-center pointer-events-auto"
-      style={{ touchAction: 'none' }}
-    />
+      style={{ touchAction: fallback ? 'auto' : 'none' }}
+    >
+      {fallback && (
+        <img
+          src="/images/hero-portrait.png"
+          alt="Ashwin Azer"
+          className="w-full h-full object-contain"
+        />
+      )}
+    </div>
   );
 };
