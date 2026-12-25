@@ -37,6 +37,7 @@ export const ARTIST_INFO = {
 export const TRACKS: Track[] = [
   {
     "id": "kanni-theevu-ponnu",
+    "coverImage": "/images/kanni-theevu-ponnu-cover.jpg",
     "title": "Kanni Theevu Ponnu",
     "type": "SINGLE",
     "status": "released",
@@ -48,6 +49,7 @@ export const TRACKS: Track[] = [
   },
   {
     "id": "mannichupiya-subithra",
+    "coverImage": "/images/mannichupiya-cover.jpg",
     "title": "Mannichupiya? (Subithra)",
     "type": "SINGLE",
     "status": "released",
@@ -60,6 +62,7 @@ export const TRACKS: Track[] = [
   },
   {
     "id": "mannichupiya",
+    "coverImage": "/images/mannichupiya-cover.jpg",
     "title": "Mannichupiya?",
     "type": "SINGLE",
     "status": "released",
