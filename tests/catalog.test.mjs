@@ -32,7 +32,7 @@ test('catalog IDs and Spotify recording IDs are unique; artwork exists', () => {
 test('recovered release cover art is present in the catalog and archive', () => {
   for (const id of ['one-side', 'destiny', 'promise']) {
     const track = TRACKS.find(t => t.id === id);
-    assert.equal(track.coverImage, `/images/${id}-cover.jpg`);
+    assert.equal(track.coverImage, id === "promise" ? "/images/promise-cover-640.jpg" : `/images/${id}-cover.jpg`);
     assert.ok(existsSync('public' + track.coverImage));
     assert.ok(ARCHIVE_ITEMS.some(item => item.id === `arch-${id}` && item.image === track.coverImage));
   }

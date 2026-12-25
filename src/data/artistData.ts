@@ -121,7 +121,7 @@ export const TRACKS: Track[] = [
     "source": "spotify",
     "verifiedOn": "2026-12-22",
     "durationMs": 134955,
-    "coverImage": "/images/promise-cover.jpg"
+    "coverImage": "/images/promise-cover-640.jpg"
   },
   {
     "id": "iravin-nizhal",
