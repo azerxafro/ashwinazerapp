@@ -29,7 +29,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-[#EEFF00] text-[#090909] font-sans selection:bg-[#090909] selection:text-[#EEFF00] overflow-x-hidden">
+    <div className="relative min-h-screen w-full bg-[#EEFF00] text-[#090909] font-sans selection:bg-[#090909] selection:text-[#EEFF00] overflow-x-clip">
       {/* Texture & Print Overlays */}
       <ZineTextureOverlay />
 

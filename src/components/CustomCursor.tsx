@@ -34,7 +34,7 @@ export const CustomCursor: React.FC = () => {
 
   return (
     <div
-      className="fixed pointer-events-none z-[99998] transition-transform duration-75 will-change-transform hidden md:block"
+      className="fixed pointer-events-none z-[99998] transition-transform duration-75 will-change-transform hidden [@media(pointer:fine)]:block"
       style={{
         left: `${pos.x}px`,
         top: `${pos.y}px`,

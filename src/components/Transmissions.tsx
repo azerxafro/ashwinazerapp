@@ -98,16 +98,16 @@ export const Transmissions: React.FC<TransmissionsProps> = ({ onFlash }) => {
   return (
     <section
       id="05-transmissions"
-      className="relative min-h-screen w-full bg-[#EEFF00] text-[#090909] py-28 px-4 sm:px-6 lg:px-8 border-b-8 border-[#090909] overflow-hidden"
+      className="relative min-h-screen w-full bg-[#EEFF00] text-[#090909] py-16 sm:py-28 px-4 sm:px-6 lg:px-8 border-b-8 border-[#090909] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto relative z-10 space-y-16">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between border-b-4 border-[#090909] pb-6 gap-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between border-b-4 border-[#090909] pb-6 gap-6">
           <div>
             <div className="inline-block px-3 py-1 bg-[#090909] text-[#EEFF00] font-mono text-xs font-black uppercase tracking-widest -rotate-1 mb-3 shadow-[3px_3px_0px_#7B2CBF]">
               [OUTLET // EPK // BOOKING FREQUENCY]
             </div>
-            <h2 className="font-['Syne',sans-serif] font-black text-5xl sm:text-7xl tracking-tighter uppercase text-[#090909]">
+            <h2 className="font-['Syne',sans-serif] font-black section-heading tracking-tighter uppercase text-[#090909]">
               05 // TRANSMISSIONS
             </h2>
             <p className="font-mono text-xs sm:text-sm text-[#090909] font-bold mt-2 uppercase tracking-wider">
@@ -131,7 +131,7 @@ export const Transmissions: React.FC<TransmissionsProps> = ({ onFlash }) => {
             AUTHENTICATED BROADCAST CHANNELS
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
             {stampLinks.map((item, index) => {
               const Icon = item.icon;
               const tilt = index % 2 === 0 ? '-rotate-1' : 'rotate-1';
@@ -143,7 +143,7 @@ export const Transmissions: React.FC<TransmissionsProps> = ({ onFlash }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onFlash}
-                  className={`group relative p-5 border-4 ${item.color} shadow-[6px_6px_0px_#090909] hover:shadow-[8px_8px_0px_#7B2CBF] hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between h-36 ${tilt} hover:rotate-0`}
+                  className={`group relative min-w-0 p-3 sm:p-5 border-4 ${item.color} shadow-[6px_6px_0px_#090909] hover:shadow-[8px_8px_0px_#7B2CBF] hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-32 sm:min-h-36 ${tilt} hover:rotate-0`}
                 >
                   <div className="flex items-center justify-between font-mono text-[10px] font-bold opacity-75">
                     <span>{item.stampId}</span>
@@ -152,7 +152,7 @@ export const Transmissions: React.FC<TransmissionsProps> = ({ onFlash }) => {
 
                   <div className="space-y-1">
                     <Icon className="w-6 h-6 mb-1 text-current" />
-                    <span className="font-['Syne',sans-serif] font-black text-lg sm:text-xl uppercase tracking-tight block">
+                    <span className="font-['Syne',sans-serif] font-black text-base sm:text-xl uppercase tracking-tight block">
                       {item.label}
                     </span>
                   </div>
@@ -167,9 +167,9 @@ export const Transmissions: React.FC<TransmissionsProps> = ({ onFlash }) => {
         </div>
 
         {/* Booking & Management Contact Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pt-6">
           {/* Left Form Box */}
-          <div className="lg:col-span-7 bg-[#F7F7F2] p-8 border-4 border-[#090909] shadow-[12px_12px_0px_#090909] space-y-6 relative -rotate-0.5">
+          <div className="lg:col-span-7 min-w-0 bg-[#F7F7F2] p-4 sm:p-8 border-4 border-[#090909] shadow-[12px_12px_0px_#090909] space-y-6 relative -rotate-0.5">
             {/* Corner Gaffer Tape */}
             <div className="absolute -top-3 left-8 w-24 h-5 bg-[#090909] -rotate-2" />
 
@@ -206,7 +206,7 @@ export const Transmissions: React.FC<TransmissionsProps> = ({ onFlash }) => {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Promoter / Festival"
-                      className="w-full p-3 bg-white border-2 border-[#090909] focus:bg-[#EEFF00] focus:outline-none shadow-[2px_2px_0px_#090909]"
+                      className="w-full min-w-0 text-base sm:text-sm p-3 bg-white border-2 border-[#090909] focus:bg-[#EEFF00] focus:outline-none shadow-[2px_2px_0px_#090909]"
                     />
                   </div>
 
@@ -220,7 +220,7 @@ export const Transmissions: React.FC<TransmissionsProps> = ({ onFlash }) => {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="name@organization.com"
-                      className="w-full p-3 bg-white border-2 border-[#090909] focus:bg-[#EEFF00] focus:outline-none shadow-[2px_2px_0px_#090909]"
+                      className="w-full min-w-0 text-base sm:text-sm p-3 bg-white border-2 border-[#090909] focus:bg-[#EEFF00] focus:outline-none shadow-[2px_2px_0px_#090909]"
                     />
                   </div>
                 </div>
@@ -232,7 +232,7 @@ export const Transmissions: React.FC<TransmissionsProps> = ({ onFlash }) => {
                   <select
                     value={formData.inquiryType}
                     onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
-                    className="w-full p-3 bg-white border-2 border-[#090909] focus:bg-[#EEFF00] focus:outline-none shadow-[2px_2px_0px_#090909]"
+                    className="w-full min-w-0 text-base sm:text-sm p-3 bg-white border-2 border-[#090909] focus:bg-[#EEFF00] focus:outline-none shadow-[2px_2px_0px_#090909]"
                   >
                     <option>BOOKING // LIVE PERFORMANCE</option>
                     <option>PRESS // INTERVIEW // FEATURE</option>
@@ -252,7 +252,7 @@ export const Transmissions: React.FC<TransmissionsProps> = ({ onFlash }) => {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Provide event date, venue, city, budget, or press inquiry details..."
-                    className="w-full p-3 bg-white border-2 border-[#090909] focus:bg-[#EEFF00] focus:outline-none shadow-[2px_2px_0px_#090909]"
+                    className="w-full min-w-0 text-base sm:text-sm p-3 bg-white border-2 border-[#090909] focus:bg-[#EEFF00] focus:outline-none shadow-[2px_2px_0px_#090909]"
                   />
                 </div>
 
@@ -268,7 +268,7 @@ export const Transmissions: React.FC<TransmissionsProps> = ({ onFlash }) => {
           </div>
 
           {/* Right Direct Coordinates Card */}
-          <div className="lg:col-span-5 bg-[#090909] text-[#F7F7F2] p-8 border-4 border-[#090909] shadow-[12px_12px_0px_#7B2CBF] space-y-6 rotate-0.5">
+          <div className="lg:col-span-5 min-w-0 bg-[#090909] text-[#F7F7F2] p-4 sm:p-8 border-4 border-[#090909] shadow-[12px_12px_0px_#7B2CBF] space-y-6 rotate-0.5">
             <div className="border-b-2 border-[#EEFF00] pb-4">
               <span className="font-mono text-xs text-[#EEFF00] font-black uppercase tracking-wider block">
                 DIRECT COMMUNICATOR
@@ -317,7 +317,7 @@ export const Transmissions: React.FC<TransmissionsProps> = ({ onFlash }) => {
 
       {/* Cassette J-Card Footer */}
       <footer className="mt-20 pt-8 border-t-4 border-[#090909] max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between font-mono text-xs font-bold gap-4">
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <span>© 2026 ASHWIN AZER</span>
           <span>•</span>
           <span>MONADELTA PRODUCTIONS</span>
@@ -325,7 +325,7 @@ export const Transmissions: React.FC<TransmissionsProps> = ({ onFlash }) => {
           <span className="text-[#7B2CBF]">ALL RIGHTS RESERVED</span>
         </div>
 
-        <div className="flex items-center space-x-4 text-zinc-800">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-zinc-800">
           <span>CAT# AA-2026-RISOGRID</span>
           <span>•</span>
           <span>STAMPED IN TRITONE</span>

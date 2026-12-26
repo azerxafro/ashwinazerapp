@@ -211,7 +211,7 @@ export const Hero3DCanvas: React.FC<Hero3DCanvasProps> = ({ onAudioPeak }) => {
     };
 
     window.addEventListener('mousemove', handlePointerMove);
-    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    container.addEventListener('touchmove', handleTouchMove, { passive: true });
     if (window.DeviceOrientationEvent) {
       window.addEventListener('deviceorientation', handleDeviceOrientation);
     }
@@ -304,7 +304,7 @@ export const Hero3DCanvas: React.FC<Hero3DCanvasProps> = ({ onAudioPeak }) => {
       cancelAnimationFrame(animationFrameId);
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
       window.removeEventListener('mousemove', handlePointerMove);
-      window.removeEventListener('touchmove', handleTouchMove);
+      container.removeEventListener('touchmove', handleTouchMove);
       window.removeEventListener('deviceorientation', handleDeviceOrientation);
       window.removeEventListener('resize', handleResize);
 
@@ -329,8 +329,8 @@ export const Hero3DCanvas: React.FC<Hero3DCanvasProps> = ({ onAudioPeak }) => {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[620px] md:h-[720px] flex items-center justify-center pointer-events-auto"
-      style={{ touchAction: fallback ? 'auto' : 'none' }}
+      className="hero-canvas relative w-full flex items-center justify-center pointer-events-auto"
+      style={{ touchAction: 'pan-y' }}
     >
       {fallback && (
         <img

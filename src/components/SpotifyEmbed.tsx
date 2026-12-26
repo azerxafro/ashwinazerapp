@@ -19,7 +19,7 @@ export const SpotifyEmbed: React.FC<SpotifyEmbedProps> = ({
   const validListings = listings.map(item => spotifyUrl(item)).filter((url): url is string => Boolean(url));
 
   return (
-    <div className="w-full bg-[#090909] text-[#EEFF00]">
+    <div className="w-full min-w-0 bg-[#090909] text-[#EEFF00]">
       {src ? (
         <iframe
           key={uri}
@@ -31,7 +31,7 @@ export const SpotifyEmbed: React.FC<SpotifyEmbedProps> = ({
           loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"
           title={`${title} — Spotify player`}
-          className="block w-full border-0"
+          className="block w-full max-w-full border-0"
         />
       ) : (
         <p className="p-4 text-xs font-mono">{validListings.length ? 'Multiple matching Spotify releases. Select a listing to listen.' : unavailableMessage}</p>

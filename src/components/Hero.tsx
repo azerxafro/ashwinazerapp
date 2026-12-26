@@ -17,7 +17,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
   return (
     <section
       id="01-hero"
-      className="relative min-h-screen w-full bg-[#EEFF00] text-[#090909] pt-20 pb-16 overflow-hidden flex flex-col justify-between border-b-8 border-[#090909]"
+      className="hero-section relative min-h-svh w-full bg-[#EEFF00] text-[#090909] pb-10 sm:pb-16 overflow-hidden flex flex-col justify-between border-b-8 border-[#090909]"
     >
       {/* Background Ticker Tape (Top) */}
       <div className="w-full bg-[#090909] text-[#EEFF00] py-2 border-y-2 border-[#090909] overflow-hidden whitespace-nowrap font-mono text-xs sm:text-sm font-black tracking-widest flex items-center shadow-[0_4px_0_#7B2CBF]">
@@ -52,11 +52,11 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
       </div>
 
       {/* Main Grid: Typography, 3D Canvas, and Brutalist Dossier Badges */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* Left Column: Huge Brutalist Typography & Manifestos */}
-        <div className="lg:col-span-7 z-10 space-y-6">
+        <div className="lg:col-span-7 min-w-0 z-10 space-y-5 sm:space-y-6">
           {/* Release Countdown / Alert Badge */}
-          <div className="inline-flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="bg-[#7B2CBF] text-[#EEFF00] font-mono text-xs font-black px-3 py-1 uppercase shadow-[3px_3px_0px_#090909] -rotate-1 border border-[#090909] animate-pulse">
               {featured.title} // {statusLabel(featured)}
             </span>
@@ -73,7 +73,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
             {/* Risograph Purple Misregistration Layer */}
             <span
               aria-hidden="true"
-              className="font-['Syne',sans-serif] font-black text-6xl sm:text-8xl md:text-9xl tracking-tighter uppercase leading-[0.85] text-[#7B2CBF] absolute -top-1 -left-1 opacity-70 blur-[0.5px] pointer-events-none"
+              className="font-['Syne',sans-serif] font-black hero-wordmark tracking-tighter uppercase leading-[0.85] text-[#7B2CBF] absolute -top-1 -left-1 opacity-70 blur-[0.5px] pointer-events-none"
               style={{
                 transform: 'translate(4px, -3px) rotate(-0.5deg)'
               }}
@@ -82,7 +82,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
             </span>
 
             {/* Ink Black Foreground Layer */}
-            <h1 className="font-['Syne',sans-serif] font-black text-6xl sm:text-8xl md:text-9xl tracking-tighter uppercase leading-[0.85] text-[#090909] relative -rotate-0.5">
+            <h1 className="font-['Syne',sans-serif] font-black hero-wordmark tracking-tighter uppercase leading-[0.85] text-[#090909] relative -rotate-0.5">
               ASHWIN<br />AZER
             </h1>
           </div>
@@ -99,7 +99,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
 
           {/* Featured Spotify Track Embed Player */}
           <div className="bg-[#090909] text-[#EEFF00] p-4 border-3 border-[#090909] shadow-[6px_6px_0px_#7B2CBF] font-mono text-xs max-w-xl space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-zinc-700">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-zinc-700">
               <span className="flex items-center gap-2 font-bold tracking-widest text-[#EEFF00]">
                 <Radio className="w-3.5 h-3.5 animate-pulse text-[#7B2CBF]" />
                 FEATURED RELEASE // SPOTIFY PLAYER
@@ -115,7 +115,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
               />
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400 pt-1">
               <span>{featured.title}</span>
               <a
                 href={releasePath(featured)}
@@ -127,13 +127,13 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
           </div>
 
           {/* Primary Action Buttons */}
-          <div className="flex flex-wrap gap-4 pt-2">
+          <div className="flex flex-wrap gap-3 sm:gap-4 pt-2">
             <a
               href={ARTIST_INFO.links.spotify}
               target="_blank"
               rel="noopener noreferrer"
               onClick={onFlash}
-              className="px-6 py-3.5 font-mono text-sm font-black uppercase tracking-wider border-3 border-[#090909] shadow-[5px_5px_0px_#090909] bg-[#090909] text-[#EEFF00] hover:bg-[#7B2CBF] active:translate-x-1 active:translate-y-1 active:shadow-none flex items-center gap-2 cursor-pointer transition-all"
+              className="min-h-11 px-4 sm:px-6 py-3.5 font-mono text-xs sm:text-sm font-black uppercase tracking-wider border-3 border-[#090909] shadow-[5px_5px_0px_#090909] bg-[#090909] text-[#EEFF00] hover:bg-[#7B2CBF] active:translate-x-1 active:translate-y-1 active:shadow-none flex items-center gap-2 cursor-pointer transition-all"
             >
               <Headphones className="w-4 h-4" />
               STREAM ON SPOTIFY
@@ -145,7 +145,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
                 onFlash();
                 onExploreVault();
               }}
-              className="px-6 py-3.5 font-mono text-sm font-black uppercase tracking-wider bg-[#F7F7F2] text-[#090909] border-3 border-[#090909] shadow-[5px_5px_0px_#7B2CBF] hover:bg-[#EEFF00] hover:shadow-[5px_5px_0px_#090909] active:translate-x-1 active:translate-y-1 active:shadow-none flex items-center gap-2 cursor-pointer transition-all -rotate-1"
+              className="min-h-11 px-4 sm:px-6 py-3.5 font-mono text-xs sm:text-sm font-black uppercase tracking-wider bg-[#F7F7F2] text-[#090909] border-3 border-[#090909] shadow-[5px_5px_0px_#7B2CBF] hover:bg-[#EEFF00] hover:shadow-[5px_5px_0px_#090909] active:translate-x-1 active:translate-y-1 active:shadow-none flex items-center gap-2 cursor-pointer transition-all -rotate-1"
             >
               <Disc className="w-4 h-4" />
               EXPLORE THE VAULT
@@ -155,21 +155,21 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
         </div>
 
         {/* Right Column: 3D Hero Canvas & Tesseract */}
-        <div className="lg:col-span-5 relative flex items-center justify-center">
+        <div className="lg:col-span-5 min-w-0 relative flex items-center justify-center">
           {/* Stamped Corner Badges */}
-          <div className="absolute -top-4 -right-2 z-20 bg-[#F7F7F2] text-[#090909] border-3 border-[#090909] px-3 py-1.5 font-mono text-[11px] font-black uppercase shadow-[4px_4px_0px_#7B2CBF] rotate-3 pointer-events-none">
+          <div className="absolute -top-3 right-0 sm:-top-4 sm:-right-2 z-20 bg-[#F7F7F2] text-[#090909] border-3 border-[#090909] px-3 py-1.5 font-mono text-[11px] font-black uppercase shadow-[4px_4px_0px_#7B2CBF] rotate-3 pointer-events-none">
             <span className="flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5 text-[#7B2CBF]" />
               GLSL SIMPLEX SHADER
             </span>
           </div>
 
-          <div className="absolute -bottom-2 -left-2 z-20 bg-[#090909] text-[#EEFF00] border-2 border-[#EEFF00] px-3 py-1 font-mono text-[10px] font-bold tracking-widest -rotate-2 pointer-events-none shadow-[3px_3px_0px_#7B2CBF]">
+          <div className="absolute -bottom-2 left-0 sm:-left-2 z-20 bg-[#090909] text-[#EEFF00] border-2 border-[#EEFF00] px-3 py-1 font-mono text-[10px] font-bold tracking-widest -rotate-2 pointer-events-none shadow-[3px_3px_0px_#7B2CBF]">
             3-PLATE Z-DEPTH SPRING PHYSICS
           </div>
 
           {/* Three.js Canvas Container */}
-          <div className="relative w-full border-4 border-[#090909] bg-[#090909]/5 shadow-[12px_12px_0px_#090909] overflow-hidden">
+          <div className="relative w-full border-4 border-[#090909] bg-[#090909]/5 shadow-[7px_7px_0px_#090909] sm:shadow-[12px_12px_0px_#090909] overflow-hidden">
             <Hero3DCanvas />
           </div>
         </div>
@@ -178,7 +178,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
       {/* Cassette J-Card Footprint / Stamp */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-4 flex flex-wrap items-center justify-between text-xs font-mono font-bold border-t-2 border-[#090909] gap-4">
         <div>CAT# AZR-2026-PORTAL // MONADELTA STUDIOS</div>
-        <div className="flex items-center space-x-4">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4">
           <span>CONTEMPORARY R&B</span>
           <span>•</span>
           <span>MELODIC HIP-HOP</span>

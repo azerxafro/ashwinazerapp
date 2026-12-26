@@ -9,7 +9,7 @@ export const Dossier: React.FC = () => {
   return (
     <section
       id="04-dossier"
-      className="relative min-h-screen w-full bg-[#090909] text-[#F7F7F2] py-28 px-4 sm:px-6 lg:px-8 border-b-8 border-[#090909] overflow-hidden"
+      className="relative min-h-screen w-full bg-[#090909] text-[#F7F7F2] py-16 sm:py-28 px-4 sm:px-6 lg:px-8 border-b-8 border-[#090909] overflow-hidden"
     >
       {/* Background Stamped Redacted Grid */}
       <div
@@ -26,7 +26,7 @@ export const Dossier: React.FC = () => {
           <div className="inline-block px-3 py-1 bg-[#7B2CBF] text-[#EEFF00] font-mono text-xs font-black uppercase tracking-widest -rotate-1 mb-3 shadow-[3px_3px_0px_#EEFF00]">
             [CONFIDENTIAL // ARTIST DOSSIER & PRESS BULLETINS]
           </div>
-          <h2 className="font-['Syne',sans-serif] font-black text-5xl sm:text-7xl tracking-tighter uppercase text-[#EEFF00]">
+          <h2 className="font-['Syne',sans-serif] font-black section-heading tracking-tighter uppercase text-[#EEFF00]">
             04 // THE DOSSIER
           </h2>
           <p className="font-mono text-xs sm:text-sm text-[#F7F7F2]/80 mt-2 uppercase tracking-wider">
@@ -35,19 +35,19 @@ export const Dossier: React.FC = () => {
         </div>
 
         {/* 🚨 FEATURED OFFICIAL PRESS RELEASE: "NERAM" 🚨 */}
-        <div className="relative bg-[#EEFF00] text-[#090909] p-6 sm:p-8 border-4 border-[#090909] shadow-[14px_14px_0px_#7B2CBF] -rotate-0.5">
+        <div className="relative bg-[#EEFF00] text-[#090909] p-4 sm:p-8 border-4 border-[#090909] shadow-[14px_14px_0px_#7B2CBF] -rotate-0.5">
           {/* Black Gaffer Tape Pins */}
           <div className="absolute -top-4 left-12 w-32 h-7 bg-[#090909] -rotate-2 shadow-md opacity-95 z-20" />
           <div className="absolute -top-4 right-12 w-28 h-7 bg-[#090909] rotate-2 shadow-md opacity-95 z-20" />
 
           {/* Stamped Red Rubber Badge */}
-          <div className="absolute top-4 right-4 sm:top-6 sm:right-6 border-3 border-[#7B2CBF] bg-[#F7F7F2] text-[#7B2CBF] font-mono text-xs sm:text-sm font-black px-3 py-1 uppercase tracking-widest rotate-3 shadow-[2px_2px_0px_#090909]">
+          <div className="relative inline-block mb-2 lg:absolute lg:top-6 lg:right-6 border-3 border-[#7B2CBF] bg-[#F7F7F2] text-[#7B2CBF] font-mono text-xs sm:text-sm font-black px-3 py-1 uppercase tracking-widest rotate-3 shadow-[2px_2px_0px_#090909]">
             OFFICIAL PRESS BULLETIN
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center pt-4">
             {/* Left Cover Artwork Poster */}
-            <div className="lg:col-span-5 relative">
+            <div className="lg:col-span-5 relative min-w-0">
               <div className="aspect-square w-full bg-[#090909] border-4 border-[#090909] shadow-[6px_6px_0px_#090909] overflow-hidden relative group">
                 <img
                   src={release.coverImage}
@@ -64,7 +64,7 @@ export const Dossier: React.FC = () => {
             </div>
 
             {/* Right Press Release Text & Quote */}
-            <div className="lg:col-span-7 space-y-4">
+            <div className="lg:col-span-7 min-w-0 space-y-4">
               <div className="border-b-2 border-[#090909] pb-3">
                 <span className="font-mono text-xs font-black uppercase text-[#7B2CBF] tracking-wider block">
                   [ANNOUNCEMENT // COIMBATORE, INDIA]
@@ -96,12 +96,12 @@ export const Dossier: React.FC = () => {
 
               {/* Press Contact Line */}
               <div className="flex flex-wrap items-center justify-between font-mono text-xs pt-2 border-t border-[#090909]/40 gap-2">
-                <div className="flex items-center gap-1.5 font-bold">
+                <div className="flex flex-wrap items-center gap-1.5 font-bold min-w-0">
                   <Mail className="w-4 h-4 text-[#7B2CBF]" />
                   <span>FOR PRESS & FURTHER INFORMATION:</span>
                   <a
                     href="mailto:ashwinazer@gmail.com"
-                    className="underline text-[#090909] hover:text-[#7B2CBF] font-black"
+                    className="underline text-[#090909] hover:text-[#7B2CBF] font-black break-all"
                   >
                     ashwinazer@gmail.com
                   </a>
@@ -115,25 +115,25 @@ export const Dossier: React.FC = () => {
         </div>
 
         {/* Torn Press Clippings & Typewriter Notes Collage */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Main Manifesto Paper Sheet (Pinned with Black Gaffer Tape) */}
-          <div className="md:col-span-7 relative bg-[#F7F7F2] text-[#090909] p-8 border-4 border-[#090909] shadow-[12px_12px_0px_#EEFF00] -rotate-0.5 space-y-6">
+          <div className="lg:col-span-7 min-w-0 relative bg-[#F7F7F2] text-[#090909] p-4 sm:p-8 border-4 border-[#090909] shadow-[12px_12px_0px_#EEFF00] -rotate-0.5 space-y-6">
             {/* Black Tape Top */}
             <div className="absolute -top-4 left-10 w-28 h-7 bg-[#090909] -rotate-3 shadow-md opacity-95 z-20" />
             <div className="absolute -bottom-3 right-8 w-24 h-6 bg-[#090909] rotate-2 shadow-md opacity-95 z-20" />
 
             {/* Red Rubber Stamp "DECLASSIFIED" */}
-            <div className="absolute top-6 right-6 border-4 border-[#7B2CBF] text-[#7B2CBF] font-mono text-sm sm:text-base font-black px-3 py-1 uppercase tracking-widest rotate-12 opacity-80 pointer-events-none">
+            <div className="relative w-fit lg:absolute lg:top-6 lg:right-6 border-4 border-[#7B2CBF] text-[#7B2CBF] font-mono text-sm sm:text-base font-black px-3 py-1 uppercase tracking-widest rotate-12 opacity-80 pointer-events-none">
               VERIFIED 2026
             </div>
 
             {/* Metadata Header */}
             <div className="border-b-2 border-[#090909] pb-4 font-mono text-xs space-y-1">
-              <div className="flex justify-between">
+              <div className="flex flex-wrap justify-between gap-2">
                 <span className="font-bold text-[#7B2CBF]">SUBJECT: ASHWIN RAMESH (ASHWIN AZER)</span>
                 <span>CODE: AA-DOSSIER-2026</span>
               </div>
-              <div className="flex justify-between text-zinc-600">
+              <div className="flex flex-wrap justify-between gap-2 text-zinc-600">
                 <span>ALIAS: LUCID ASH</span>
                 <span>ORIGIN: COIMBATORE, INDIA</span>
               </div>
@@ -151,11 +151,11 @@ export const Dossier: React.FC = () => {
 
               {/* Redacted Bar Stylings for Punk Aesthetic */}
               <div className="p-3 bg-zinc-200 border border-zinc-400 font-mono text-xs space-y-1.5">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-bold">STATUS:</span>
                   <span className="bg-[#090909] text-[#EEFF00] px-2 py-0.5 font-bold">ACTIVE BROADCAST</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-bold">FEATURED RELEASE:</span>
                   <span>{release.title} // {statusLabel(release)}</span>
                 </div>
@@ -163,8 +163,8 @@ export const Dossier: React.FC = () => {
             </div>
 
             {/* Stamp of Authenticity */}
-            <div className="pt-4 border-t-2 border-[#090909] flex items-center justify-between font-mono text-xs">
-              <span className="flex items-center gap-1.5 font-bold text-[#7B2CBF]">
+            <div className="pt-4 border-t-2 border-[#090909] flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+              <span className="flex flex-wrap items-center gap-1.5 font-bold min-w-0 text-[#7B2CBF]">
                 <ShieldCheck className="w-4 h-4" />
                 MONADELTA SOUND LABS
               </span>
@@ -173,7 +173,7 @@ export const Dossier: React.FC = () => {
           </div>
 
           {/* Right Column: Milestones & Awards Clippings */}
-          <div className="md:col-span-5 space-y-6">
+          <div className="lg:col-span-5 min-w-0 space-y-6">
             {/* Classified Subject Portrait */}
             <div className="relative bg-[#090909] text-[#F7F7F2] p-4 border-4 border-[#090909] shadow-[8px_8px_0px_#7B2CBF] -rotate-1 group">
               <div className="absolute -top-3 left-8 w-24 h-5 bg-[#EEFF00] -rotate-2 shadow-sm opacity-90 z-20" />
@@ -187,7 +187,7 @@ export const Dossier: React.FC = () => {
                   SUBJECT: ASHWIN RAMESH // 2026
                 </div>
               </div>
-              <div className="flex items-center justify-between font-mono text-[10px] font-bold text-zinc-400 pt-2 border-t border-zinc-800 mt-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-bold text-zinc-400 pt-2 border-t border-zinc-800 mt-2">
                 <span>IDENTITY: ASHWIN AZER</span>
                 <span className="text-[#EEFF00]">COIMBATORE // MONADELTA</span>
               </div>
