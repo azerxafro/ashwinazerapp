@@ -87,7 +87,15 @@
   padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
 }
 .hero-section { padding-top: calc(5rem + env(safe-area-inset-top, 0px)); }
-.hero-wordmark { font-size: clamp(3.1rem, 15vw, 8rem); }
+/* Both print layers share the same container-relative type size. The Syne
+   display face is unusually wide, so keep each name on an unbroken line. */
+.hero-wordmark-wrap { container-type: inline-size; width: 100%; }
+.hero-wordmark {
+  font-size: clamp(2rem, 12vw, 8rem);
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
 .hero-canvas { height: clamp(17rem, 75vw, 30rem); }
 .section-heading { font-size: clamp(2rem, 6.5vw, 4.5rem); line-height: 1; }
 section[id], #vault-player { scroll-margin-top: calc(4.5rem + env(safe-area-inset-top, 0px)); }
@@ -101,7 +109,7 @@ section[id] a, section[id] button { min-width: 0; }
   padding-bottom: max(.75rem, env(safe-area-inset-bottom, 0px));
 }
 @media (min-width: 1024px) {
-  .hero-wordmark { font-size: clamp(4rem, 8.5vw, 8rem); }
+  .hero-wordmark { font-size: clamp(2rem, 6.8vw, 8rem); }
   .hero-canvas { height: clamp(25rem, 49vw, 43rem); }
 }
 @media (max-width: 1023px) {
@@ -117,4 +125,8 @@ section[id] a, section[id] button { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@supports (font-size: 1cqw) {
+  .hero-wordmark { font-size: min(14cqw, 8rem); }
 }

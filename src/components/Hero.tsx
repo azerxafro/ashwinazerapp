@@ -69,7 +69,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVault, onFlash }) => {
           </div>
 
           {/* Monumental Wordmark with Risograph Purple Misregistration Shadow */}
-          <div className="relative select-none">
+          <div className="hero-wordmark-wrap relative select-none">
             {/* Risograph Purple Misregistration Layer */}
             <span
               aria-hidden="true"
