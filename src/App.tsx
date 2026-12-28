@@ -59,6 +59,11 @@ export const App: React.FC = () => {
 
       {/* 05 // TRANSMISSIONS (EPK, Ink-Stamp Platform Links, Booking Communicator) */}
       <Transmissions onFlash={triggerPhotocopyFlash} />
+      <footer className="flex justify-center pb-10 pt-2">
+        <a href="https://indiemusicindia.com/artists/#ashwin-azer-lucid-ash" target="_blank" rel="noopener noreferrer">
+          <img src="https://indiemusicindia.com/assets/featured-badge-light.svg" alt="Featured on Indie Music India" width="220" height="63" loading="lazy" />
+        </a>
+      </footer>
     </div>
   );
 };
