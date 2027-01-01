@@ -13,7 +13,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSectionClick, onFlash }) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['01-hero', '02-vault', '03-archive', '04-dossier', '05-transmissions'];
+      const sections = ['01-hero', '02-vault', '03-archive', '04-dossier', 'shows', '05-transmissions'];
       const scrollPos = window.scrollY + 200;
 
       for (const id of sections) {
@@ -40,6 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSectionClick, onFlash }) => {
     { id: '02-vault', label: '02 // THE VAULT' },
     { id: '03-archive', label: '03 // ARCHIVE' },
     { id: '04-dossier', label: '04 // DOSSIER' },
+    { id: 'shows', label: 'LIVE // SHOWS' },
     { id: '05-transmissions', label: '05 // TRANSMISSIONS' },
   ];
 

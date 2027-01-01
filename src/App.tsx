@@ -5,6 +5,7 @@ import { Vault } from './components/Vault';
 import { VisualsArchive } from './components/VisualsArchive';
 import { Dossier } from './components/Dossier';
 import { Transmissions } from './components/Transmissions';
+import { Shows } from './components/Shows';
 import { PhotocopyFlash } from './components/PhotocopyFlash';
 import { ZineTextureOverlay } from './components/ZineTextureOverlay';
 import { CustomCursor } from './components/CustomCursor';
@@ -56,6 +57,9 @@ export const App: React.FC = () => {
 
       {/* 04 // DOSSIER (Bio, Manifesto, Torn Clippings & Classified Milestones) */}
       <Dossier />
+
+      {/* LIVE // SHOWS (Bandsintown) */}
+      <Shows />
 
       {/* 05 // TRANSMISSIONS (EPK, Ink-Stamp Platform Links, Booking Communicator) */}
       <Transmissions onFlash={triggerPhotocopyFlash} />
